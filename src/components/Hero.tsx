@@ -16,7 +16,7 @@ export default function Hero() {
       </div>
       <div className="hero-project-notes content-width">
         <a href="https://caloriecue.app" target="_blank" rel="noopener noreferrer"><span>Out in the world</span><strong>CalorieCue</strong><p>Published · iOS</p></a>
-        <a href="https://taqvo.app" target="_blank" rel="noopener noreferrer"><span>Taking its first laps</span><strong>Taqvo</strong><p>TestFlight · iOS</p></a>
+        <a href="https://taqvo.app" target="_blank" rel="noopener noreferrer"><span>Out in the world</span><strong>Taqvo</strong><p>Published · iOS</p></a>
         <a href="#portfolio"><span>Somewhere in my tabs</span><strong>The next side quest</strong><p>Web app · Coming soon</p></a>
       </div>
     </section>

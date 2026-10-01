@@ -22,7 +22,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'taqvo', name: 'Taqvo', status: 'TestFlight',
+    slug: 'taqvo', name: 'Taqvo', status: 'Published',
     category: 'Activity & outdoors',
     description: 'GPS activity tracking with live location sharing.',
     url: 'https://taqvo.app', domain: 'taqvo.app',
