@@ -44,6 +44,7 @@ export default function OneJuan() {
         <h2>How One Juan uses Gmail</h2>
         <div>
           <p>Connecting Gmail is optional. Read-only access lets One Juan check up to 20 recent Inbox messages per connected account for requests, deadlines and bill reminders. It uses the sender, subject, labels and a short preview to highlight important mail in the morning briefing.</p>
+          <p>In Search &amp; Memory, you can also search Gmail history across accounts. One Juan reads matching messages and attachments on request and extracts text on your Mac.</p>
           <p>Local rules group related messages. You can also turn on Apple Intelligence to suggest tasks on the Mac. You choose what to save. One Juan cannot send, edit or delete your Gmail messages.</p>
           <p>With Apple Calendar connected, the planner works around busy times. Only time blocks you review and confirm are written to the dedicated One Juan calendar.</p>
           <Link className={s.more} href="/one-juan/privacy">Read the Privacy Policy <PiArrowUpRight aria-hidden="true" /></Link>
