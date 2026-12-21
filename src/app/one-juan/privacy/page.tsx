@@ -14,8 +14,13 @@ export default function Privacy() {
 
       <h2>Gmail access and purpose</h2>
       <p>Each mailbox requires your consent through Google. The Gmail read-only permission allows the app to read messages and settings throughout that account. One Juan uses it to identify the account, highlight important mail, suggest tasks, group related messages and identify possible bills and due dates for review.</p>
-      <p>For each active mailbox, One Juan requests the profile email address and up to 20 recent Inbox messages per check. It requests message and thread identifiers, labels, timestamps, headers and a short snippet. It uses the sender and subject from the headers. It does not request attachments or full message bodies, or send, edit or delete email.</p>
+      <p><strong>Inbox checks.</strong> For each active mailbox, One Juan requests the profile email address and up to 20 recent Inbox messages per check. It requests message and thread identifiers, labels, timestamps, headers and a short snippet. It uses the sender and subject from the headers. These checks skip attachments and full message bodies. One Juan cannot send, edit or delete email.</p>
       <p>The Mac contacts Google directly when you refresh, during scheduled briefing checks and periodically while the app is active. You can choose which accounts appear in your morning briefing. Local rules sort previews. If you enable both workspace and mailbox permissions, Apple Intelligence can analyze the sender, subject and preview on your Mac. Gmail analysis has no cloud AI fallback.</p>
+
+      <h2>Gmail history and attachment search</h2>
+      <p>When you run a Gmail history search in Search &amp; Memory, One Juan sends your Gmail search terms and mail filters to Google for the accounts you select. It retrieves matching messages and attachments one page at a time. Results can include older, sent and archived mail. Spam and Trash are excluded by default.</p>
+      <p>One Juan extracts text from supported files on your Mac and can recognize text in images and scanned PDFs. The phrase you enter in <strong>Find text inside files</strong> and your AI question stay on your Mac. One Juan keeps search results and extracted text in memory for the search session and excludes them from planner backups.</p>
+      <p>To ask Apple Intelligence about Gmail history, enable AI for both the workspace and the mailbox, then select the message or attachment excerpts you want to include. History excerpts start unchecked. Apple Intelligence uses your question, the date and the selected excerpts on your Mac to answer with source links. One Juan does not send these excerpts to a cloud AI service.</p>
 
       <h2>What is saved and for how long</h2>
       <p>Gmail previews and analysis stay in memory until replaced, cleared or the app quits. The app keeps account addresses and preferences in local settings. Google sign-in credentials and integration keys are stored in macOS Keychain.</p>
