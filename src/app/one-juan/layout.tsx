@@ -1,3 +1,4 @@
+import PortfolioLink from '@/components/PortfolioLink';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -15,16 +16,16 @@ export default function OneJuanLayout({ children }: { children: ReactNode }) {
         <nav aria-label="One Juan">
           <Link href="/one-juan/privacy">Privacy</Link>
           <Link href="/one-juan/terms">Terms</Link>
-          <Link href="/#contact">Contact</Link>
+          <PortfolioLink href="/#contact">Contact</PortfolioLink>
         </nav>
       </header>
       <main id="main">{children}</main>
       <footer className={styles.footer}>
-        <p>One Juan by <Link href="/">Juan Oclock</Link></p>
+        <p>One Juan by <PortfolioLink href="/">Juan Oclock</PortfolioLink></p>
         <nav aria-label="About One Juan">
           <Link href="/one-juan/privacy">Privacy Policy</Link>
           <Link href="/one-juan/terms">Terms of Service</Link>
-          <Link href="/#contact">Contact Juan</Link>
+          <PortfolioLink href="/#contact">Contact Juan</PortfolioLink>
         </nav>
       </footer>
     </div>

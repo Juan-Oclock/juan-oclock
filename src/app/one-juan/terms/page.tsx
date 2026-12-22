@@ -1,3 +1,4 @@
+import PortfolioLink from '@/components/PortfolioLink';
 import Link from 'next/link';
 import { appMetadata } from '../metadata';
 import s from '../site.module.css';
@@ -24,7 +25,7 @@ export default function Terms() {
       <p>One Juan is provided as available. Features may change, integrations may stop working and notifications may be delayed. Continuous availability and error-free results are not guaranteed. Nothing in these terms limits rights that applicable law protects.</p>
       <p>You can stop using the app at any time. Disconnect linked services before removing the app. Changes to these terms will appear on this page with an updated effective date.</p>
       <h2>Questions</h2>
-      <p><Link href="/#contact">Contact Juan Oclock</Link> about the app or these terms.</p>
+      <p><PortfolioLink href="/#contact">Contact Juan Oclock</PortfolioLink> about the app or these terms.</p>
     </article>
   );
 }

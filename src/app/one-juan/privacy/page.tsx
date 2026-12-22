@@ -1,3 +1,4 @@
+import PortfolioLink from '@/components/PortfolioLink';
 import Link from 'next/link';
 import { appMetadata } from '../metadata';
 import s from '../site.module.css';
@@ -42,7 +43,7 @@ export default function Privacy() {
 
       <h2>This website and support</h2>
       <p>Vercel hosts these pages and may process request information such as your IP address and browser details to deliver and protect the site. The portfolio contact form sends the name, email and message you provide through Resend to Juan for a response. Please leave out passwords, access tokens and private messages.</p>
-      <p>For privacy questions or deletion assistance, <Link href="/#contact">contact Juan Oclock</Link>. Updates will appear here with a revised date. A new use of Google data will be disclosed and require consent before it begins.</p>
+      <p>For privacy questions or deletion assistance, <PortfolioLink href="/#contact">contact Juan Oclock</PortfolioLink>. Updates will appear here with a revised date. A new use of Google data will be disclosed and require consent before it begins.</p>
     </article>
   );
 }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <pattern id="blocks" width="70" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <rect width="70" height="56" fill="#eae8e3"/>
+      <path d="M0 0H70V56H0ZM0 27H70M36 0V56" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M8 8h18v9H8zM40 9h12v11H40zM14 33h7v14h-7zM42 34h21v12H42z" fill="#dad9d4"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="300" fill="url(#blocks)"/>
+  <path d="M121 -5Q124 63 97 108T94 209Q122 277 62 305" fill="none" stroke="#f8f6f0" stroke-width="78"/>
+  <path d="M121 -5Q124 63 97 108T94 209Q122 277 62 305" fill="none" stroke="#96d2ec" stroke-width="67"/>
+  <path d="M247 348Q152 309 148 248T155 148Q183 86 258 90T339 120V322" fill="#c1e1b0" stroke="#fff" stroke-width="7"/>
+  <path d="M267 260Q174 273 183 204T255 124T331 214ZM167 134L277 193L182 243M260 112L236 278" fill="none" stroke="#eef6d8" stroke-width="3" stroke-dasharray="5 2"/>
+  <path d="M-10 96L78 126L111 122L154 135Q159 75 230 70T320 95M176 -4L170 26L306 14M1 248L65 222L141 233L163 294L319 266" fill="none" stroke="#fff" stroke-width="8"/>
+  <path d="M-5 176L68 186 126 198 148 207 188 170Q194 126 258 124T330 223" fill="none" stroke="#c5bfb4" stroke-width="12"/>
+  <path d="M-5 176L68 186 126 198 148 207 188 170Q194 126 258 124T330 223" fill="none" stroke="#fff" stroke-width="8"/>
+  <g font-family="sans-serif" text-anchor="middle" font-weight="600" font-size="12">
+    <text fill="#3c6f34" x="241" y="190">Alder Green</text>
+    <text fill="#285e76" x="94" y="72" transform="rotate(-76 94 72)">Westhaven</text>
+    <text fill="#514f4b" x="77" y="220" transform="rotate(10 77 220)">Juniper Bridge</text>
+  </g>
+</svg>

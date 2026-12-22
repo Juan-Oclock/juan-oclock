@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" class="juan-clock" aria-hidden="true" style="overflow:visible">
+  <style>
+    /* Leave room for the chime when the file is opened outside the header. */
+    :root.juan-clock > g { transform: translate(24px,24px) scale(.68) }
+    .juan-clock { --juan-cycle: 4s }
+    .juan-clock .dial { transform: rotate(-12deg); fill: white }
+    .juan-clock .clock-face { fill: #008940; transform: scale(0) }
+    [data-theme="dark"] .juan-clock .rest-face { stroke: #aaa; stroke-width: 1.3 }
+    [data-theme="dark"] .juan-clock .clock-face { fill: #009848 }
+    .juan-clock .minute { transform: translateX(-5.4px) }
+    .juan-clock .hour { transform: translateX(5.4px) }
+    .juan-clock .ticks, .juan-clock .pin, .juan-clock .chime { opacity: 0 }
+
+    /* The wink ends at 87%, leaving a short beat before the next turn. */
+    @media (prefers-reduced-motion: no-preference) {
+      .juan-clock .dial { animation: juan-tilt var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .clock-face { animation: juan-sweep var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .smile { animation: juan-smile var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .ticks, .juan-clock .pin { animation: juan-reveal var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .minute { animation: juan-minute var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .hour { animation: juan-hour var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .chime { animation: juan-chime var(--juan-cycle) ease-out infinite }
+    }
+    @keyframes juan-tilt {
+      0%, 87%, 100% { transform: rotate(-12deg) scale(1) }
+      4.8% { transform: rotate(-20deg) scale(.93) }
+      13.8%, 34.5%, 45%, 66% { transform: rotate(0deg) scale(1) }
+      38.4% { transform: rotate(0deg) scale(1.09) }
+      78% { transform: rotate(-17deg) scale(1.04) }
+    }
+    @keyframes juan-sweep {
+      0%, 4.8%, 78%, 100% { transform: scale(0) }
+      13.8%, 66% { transform: scale(1.005) }
+    }
+    @keyframes juan-smile {
+      0%, 4.8%, 78%, 100% { transform: translateY(0) scale(1) }
+      13.8%, 66% { transform: translateY(4px) scale(.62) }
+      0%, 18%, 37.5%, 100% { opacity: 1 }
+      24%, 30% { opacity: 0 }
+    }
+    @keyframes juan-reveal {
+      0%, 8.1%, 74.1%, 100% { opacity: 0; transform: scale(.72) }
+      13.8%, 66% { opacity: 1; transform: scale(1) }
+    }
+    @keyframes juan-minute {
+      0%, 4.8% { transform: rotate(0deg) translate(-5.4px,0) scale(1) }
+      13.8% { transform: rotate(0deg) translate(0,1.4px) scale(.64,1.4) }
+      37.5%, 66% { transform: rotate(360deg) translate(0,1.4px) scale(.64,1.4) }
+      78%, 100% { transform: rotate(360deg) translate(-5.4px,0) scale(1) }
+    }
+    @keyframes juan-hour {
+      0%, 4.8%, 78%, 87%, 100% { transform: rotate(0deg) translate(5.4px,0) scale(1) }
+      13.8% { transform: rotate(0deg) translate(0,1.1px) scale(.86,1.1) }
+      37.5%, 66% { transform: rotate(30deg) translate(0,1.1px) scale(.86,1.1) }
+      81.6%, 83.4% { transform: rotate(90deg) translate(-6px,-2px) scale(.86,.83) }
+    }
+    @keyframes juan-chime {
+      0%, 36% { opacity: 0; transform: scale(.78) }
+      41.4% { opacity: 1; transform: scale(1) }
+      54%, 100% { opacity: 0; transform: scale(1.18) }
+    }
+  </style>
+  <g transform="translate(24 24)">
+    <g class="dial">
+      <circle class="rest-face" r="23" fill="#000"/>
+      <circle class="clock-face" r="23"/>
+      <g class="ticks" fill="white">
+        <path d="M0 -19.5v2 M19.5 0h-2 M0 19.5v-2 M-19.5 0h2" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4"/>
+        <circle cx="9.5" cy="-16.45" r="1.3"/><circle cx="16.45" cy="-9.5" r="1.3"/>
+        <circle cx="16.45" cy="9.5" r="1.3"/><circle cx="9.5" cy="16.45" r="1.3"/>
+        <circle cx="-9.5" cy="16.45" r="1.3"/><circle cx="-16.45" cy="9.5" r="1.3"/>
+        <circle cx="-16.45" cy="-9.5" r="1.3"/><circle cx="-9.5" cy="-16.45" r="1.3"/>
+      </g>
+      <path class="smile" d="M-12.4 3a12.9 12.9 0 0 0 24.8 0" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <rect class="hour" x="-2.1" y="-11.3" width="4.2" height="10.3" rx="2.1"/>
+      <rect class="minute" x="-2.1" y="-11.3" width="4.2" height="10.3" rx="2.1"/>
+      <circle class="pin" r="2.7"/>
+    </g>
+    <path class="chime" d="M7 -28l1 -4 M15 -25l4 -6 M22 -20l4 -3" stroke="#00ab50" stroke-linecap="round" stroke-width="3"/>
+  </g>
+</svg>
