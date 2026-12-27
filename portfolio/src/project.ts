@@ -1,4 +1,5 @@
 import './site'
+import { startAdventure } from './adventure'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const art = document.querySelector<HTMLElement>('.case-art')!
@@ -7,7 +8,7 @@ const feedback = document.querySelector<HTMLElement>('#demo-status')!
 const story = document.querySelector<HTMLElement>('.inside')!
 const calorie = document.body.dataset.app === 'caloriecue'
 
-type Screen = 'today' | 'meal' | 'diary' | 'workout' | 'beacon' | 'recap'
+export type Screen = 'today' | 'meal' | 'diary' | 'workout' | 'beacon' | 'recap'
 const first: Screen = calorie ? 'today' : 'workout'
 let portions = 1
 const meal = () => Math.round(482 * portions)
@@ -51,7 +52,7 @@ function diary(saved: boolean) {
 
 function mealReview() {
   return `${title('Photo scan','Demo')}
-    <div class="scan"><img src="/images/projects/meal.webp" alt="A sample plate of chicken, rice, corn, avocado, and greens"></div>
+    <div class="scan"><img src="/images/projects/meal.webp" alt="A sample plate of chicken, rice, corn, avocado, and greens"><i class="scan-target"></i></div>
     <div class="meal-result"><h3>Chicken &amp; rice</h3>
       <output class="calories">${meal()} cal</output>
       <div class="quantity">
@@ -89,9 +90,17 @@ function workout(done:boolean) {
 }
 function beacon() {
   return `${title('Beacon','Demo')}
-    <div class="route-map">
-      <img src="/images/projects/beacon.svg" alt="Juan’s sample location just north of Juniper Bridge">
-      <span class="locator"></span>
+    <div class="route-map beacon-map">
+      <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Juan’s sample route across Juniper Bridge and around Alder Green">
+        <image href="/images/projects/beacon.svg" width="300" height="300"/>
+        <path id="park-loop" fill="none" d="M46 183 L68 186 126 198 148 207 188 170 Q195 133 242 126 Q270 129 262 167 L244 243 Q173 259 183 205 L188 170 148 207 126 198 68 186 46 183"/>
+        <use href="#park-loop" stroke="#3a551a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#park-loop" stroke="#c5f93a" stroke-width="3.5" stroke-linejoin="round"/>
+        <g class="where" transform="translate(148 207)">
+          <circle r="16" fill="#5f930e" opacity=".29"/>
+          <circle r="8" fill="#c5f93a" stroke="#171715" stroke-width="3"/>
+        </g>
+      </svg>
       <div class="run-badge"><i></i>68% battery</div>
     </div>
     <div class="beacon-copy"><h3>Following Juan</h3>
@@ -111,6 +120,7 @@ function show(screen:Screen, initial=false) {
   phone.innerHTML = screens[screen]()
   if (screen === 'meal') updatePortion()
   if (initial) return
+  adventure.change(screen)
   art.classList.toggle('tried', screen !== first)
   // A tap near the bottom can leave the new screen's title above the viewport.
   if (screen !== first) art.scrollIntoView({block: 'nearest'})
@@ -127,6 +137,7 @@ function show(screen:Screen, initial=false) {
 }
 
 show(first,true)
+const adventure=startAdventure(calorie,first)
 phone.addEventListener('click', event => {
   const target = (event.target as Element).closest('button')
   if (!target || target.getAttribute('aria-disabled') === 'true') return
@@ -134,6 +145,7 @@ phone.addEventListener('click', event => {
   if (target.dataset.step) {
     portions += Number(target.dataset.step)
     updatePortion()
+    adventure.portion(Number(target.dataset.step))
   }
 })
 

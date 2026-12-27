@@ -14,10 +14,13 @@ export interface Pose {
   bite:number; fruit:number; point:number; climb:number
   shades:number; remove:number; wave:number; wink:number; thumb:number
   laptop:number; lid:number
+  stretch:number; lace:number; check:number; puff:number
+  hide:number; wipe:number; delight:number; pout:number
 }
 export function pose(): Pose {
   return {yaw:0,look:0,nod:0,tilt:0,lean:0,sit:0,leap:0,run:0,step:0,crouch:0,
-    bite:0,fruit:0,point:0,climb:0,shades:0,remove:0,wave:0,wink:0,thumb:0,laptop:0,lid:0}
+    bite:0,fruit:0,point:0,climb:0,shades:0,remove:0,wave:0,wink:0,thumb:0,laptop:0,lid:0,
+    stretch:0,lace:0,check:0,puff:0,hide:0,wipe:0,delight:0,pout:0}
 }
 
 const pi = Math.PI
@@ -54,7 +57,7 @@ function sweep(points:number[][], radii:number[]) {
   return g
 }
 
-export function createJuan(canvas:HTMLCanvasElement) {
+export function createJuan(canvas:HTMLCanvasElement, source=document.querySelector<HTMLImageElement>('.portrait img')!) {
   const renderer=new WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
   renderer.setSize(512,512,false)
   const scene=new Scene()
@@ -104,7 +107,6 @@ export function createJuan(canvas:HTMLCanvasElement) {
 
   // Project the actual portrait onto the head. Keep its silhouette, headphones,
   // and lighting intact, with relief through the cheeks and recessed ear cups.
-  const source=document.querySelector<HTMLImageElement>('.portrait img')!
   const surface=document.createElement('canvas')
   surface.width=616
   surface.height=560
@@ -131,12 +133,14 @@ export function createJuan(canvas:HTMLCanvasElement) {
     const wink=Math.round(p.wink*5)/5
     const gaze=Math.round(3*Math.min(1,Math.max(-1,side*p.look*2+.3)))/3
     const down=Math.round(3*Math.min(1,p.nod*3))/3
-    const key=[blink,wink,gaze,down].join()
+    const surprise=Math.round(p.delight*5)/5
+    const squint=Math.round(p.pout*5)/5
+    const key=[blink,wink,gaze,down,surprise,squint].join()
     if(key===expressionKey) return
     expressionKey=key
     ctx.clearRect(351,0,616,560)
     ctx.drawImage(source,0,0,1254,1254)
-    expression(ctx,gaze,down,blink,wink)
+    expression(ctx,gaze,down,Math.max(blink,.37*squint),wink,1+surprise*.22)
     map.needsUpdate=true
   }
   const specs=group(head,0,-.084,.821)
@@ -209,6 +213,8 @@ export function createJuan(canvas:HTMLCanvasElement) {
       const folded=p.laptop
       k.lerp(v(s*.699,.018,.386),folded)
       ankle.lerp(v(s*.27,-.22,.842),folded)
+      k.lerp(v(s*.39,.035,.38),p.lace)
+      ankle.lerp(v(s*.33,.156-hipY,s>0?.49:-.22),p.lace)
       span(thigh,socket,k,1.65)
       knee.position.copy(k)
       span(shin,k,ankle,1.46)
@@ -228,10 +234,20 @@ export function createJuan(canvas:HTMLCanvasElement) {
       h.lerp(v(s*.30,.463,.71),folded)
       e.lerp(v(s*.782,.588,.334),p.climb)
       h.lerp(v(s*.593,.924,.696),p.climb)
+      e.lerp(v(s*.72,1.37,.16),p.stretch)
+      h.lerp(v(s*1.09,1.97,.39),p.stretch)
+      e.lerp(v(s*.63,.32,.2),p.lace)
+      h.lerp(v(.30+s*(.13+.08*Math.sin(t*17)),.04,.80),p.lace)
+      e.lerp(v(s*.56,.38,.38),p.check)
+      h.lerp(v(s*.09,.79,.84+s*.08),p.check)
+      e.lerp(v(s*.68,.4,-.12),p.puff)
+      h.lerp(v(s*.38,-.03,.16),p.puff)
       if(s===-1){
         const b=p.bite
         e.lerp(v(-.817,.46+.199*b,.255),p.fruit)
-        h.lerp(v(-.83+.571*b,.72+.40*b,.69+.226*b),p.fruit)
+        h.lerp(v(-.83+mix(.571,.31,seat)*b,.72+mix(.4,.335,seat)*b,.69+.226*b),p.fruit)
+        e.lerp(v(-.62,.37,-.43),p.hide)
+        h.lerp(v(-.04,.08,-.62),p.hide)
         fruit.position.copy(h).add(v(.046,.256,.03)).applyEuler(torso.rotation).add(hip.position)
         fruit.visible=p.fruit>.005
         fruit.scale.setScalar(p.fruit*(1-b*.17))
@@ -244,6 +260,8 @@ export function createJuan(canvas:HTMLCanvasElement) {
         h.lerp(v(1.075+.153*Math.sin(t*10),1.24,.339),p.wave)
         e.lerp(v(.864,.51,.195),p.thumb)
         h.lerp(v(.808,.832,.663),p.thumb)
+        e.lerp(v(.77,.67,.46),p.wipe)
+        h.lerp(v(-.16+.24*Math.sin(t*15),1.39,.98),p.wipe)
       }
       span(sleeve,a,e,1.52)
       span(seam,a.clone().lerp(e,.53),a.clone().lerp(e,.93),1)
@@ -270,13 +288,15 @@ export function createJuan(canvas:HTMLCanvasElement) {
   }
   const left=side(-1), right=side(1)
   return (p:Pose,t:number) => {
-    const y=1.075-.32*p.crouch+.102*Math.abs(Math.sin(p.step))*p.run+.01*Math.sin(t*3.5)
+    const y=1.075-.32*p.crouch-.48*p.lace+.102*Math.abs(Math.sin(p.step))*p.run+.01*Math.sin(t*3.5)
     hip.position.y=y
     root.rotation.y=p.yaw
     torso.rotation.set(p.lean,p.laptop*-.07,p.tilt)
     const facing=p.run>.04? -1 : 1
     const angle=p.yaw+p.look
-    head.rotation.set(p.nod*.55,angle*.38-p.yaw,-.17*facing+p.tilt*.4+.035*Math.sin(t*2.2),'YXZ')
+    // Counter the torso bend at the neck when lacing shoes or catching breath.
+    const bend=p.lean*Math.max(p.lace,p.puff)
+    head.rotation.set(p.nod*.55-bend*.88,angle*.38-p.yaw,-.17*facing+p.tilt*.4+.035*Math.sin(t*2.2),'YXZ')
     head.scale.x=facing
     paint(p,t,facing)
     laptop.visible=p.laptop>.01
@@ -289,5 +309,8 @@ export function createJuan(canvas:HTMLCanvasElement) {
     left(p,y,t)
     right(p,y,t)
     renderer.render(scene,camera)
+    // Project the actual moving prop or ear cup into the canvas for touch targets.
+    const hit=p.fruit>.5 ? fruit.getWorldPosition(new V()) : head.localToWorld(v(1,-.16,.22))
+    return {x:.5+hit.x/5.3,y:(4.65-hit.y)/5.3}
   }
 }

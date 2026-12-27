@@ -55,11 +55,12 @@ const sockets = [
   { x:666, y:324, angle:-.285, w:36, h:32, iris:24, tilt:-.09, light:'#efa56b', shade:'#bc6537' },
 ]
 
-function drawEye(c: Ctx, eye: typeof sockets[number], gazeX: number, gazeY: number, closed: number) {
+function drawEye(c: Ctx, eye: typeof sockets[number], gazeX: number, gazeY: number, closed: number, scale = 1) {
   const { x, y, angle, w, h, iris, tilt } = eye
   c.save()
   c.translate(x,y)
   c.rotate(angle)
+  c.scale(scale,scale)
   c.transform(1, tilt, 0, 1, 0, 0)
 
   // The socket remains fixed while the lids travel along the globe.
@@ -136,9 +137,9 @@ function drawEye(c: Ctx, eye: typeof sockets[number], gazeX: number, gazeY: numb
 }
 
 // Both rigs share the same eyes, including the lids and specular highlights.
-export function expression(c:Ctx, gaze:number, down:number, blink:number, wink:number){
-  drawEye(c,sockets[0],gaze,down,blink)
-  drawEye(c,sockets[1],gaze,down,Math.max(blink,wink))
+export function expression(c:Ctx, gaze:number, down:number, blink:number, wink:number, scale=1){
+  drawEye(c,sockets[0],gaze,down,blink,scale)
+  drawEye(c,sockets[1],gaze,down,Math.max(blink,wink),scale)
 }
 
 export function animatePortrait(parent: HTMLElement) {

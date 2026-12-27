@@ -1,6 +1,7 @@
 import { action, cameraY, clamp, ease, el, measure, mix } from './choreography'
 import { glasses } from './glasses'
-import type { createJuan, pose } from './juan'
+import { arrival, center, connectPages, type Spot } from './journey'
+import type { pose, Pose } from './juan'
 
 const closed=.78, movie=7, end=9.1, finish=13
 const svg=<T extends SVGElement=SVGElement>(selector:string)=>document.querySelector<T>(selector)!
@@ -29,7 +30,9 @@ export function startStory(){
     [el('.three'), 6.54, 6.99],
     [el('.sign-off'), 11.62, 12.32],
   ] as const
-  let draw:ReturnType<typeof createJuan>|undefined, base:typeof pose
+  let draw:((p:Pose,time:number)=>void)|undefined, base:typeof pose
+  let flight:{from:Spot;to:Spot;start:number;home:boolean}|undefined
+  let lastSpot:Spot|undefined
   let layout=measure(), dirty=true, raf=0, prev=0, t=0, clock=0, sent=-1
   let directed=false, returning=false, returnY=0, returnTime=0
   let manual=false, paused=false, replay=false, keyboard=false, played=false, launched=false
@@ -78,6 +81,14 @@ export function startStory(){
     returning=false
     returnFlight=0
   }
+  connectPages(enabled,link=>{
+    cancelTour()
+    const to=center(link.querySelector('.phone:not(.second)')!)
+    const from=lastSpot && lastSpot.y>layout.header && lastSpot.y<innerHeight+50
+      ? lastSpot : {x:to.x-link.clientWidth*.28,y:to.y+to.size*.32,size:Math.min(185,link.clientWidth*.44)}
+    flight={from,to:{...to,size:0},start:stamp(),home:false}
+    schedule()
+  },()=>{flight=undefined;resize()})
   guide.addEventListener('click',()=>{
     if(!enabled()) return
     cancelTour()
@@ -212,7 +223,9 @@ export function startStory(){
   function render(thanks:number){
     if(!draw) return
     const p=base()
-    const {spot,clip,shadow:shade,opacity,question:ask,pop:burst}=action(layout,p,t,clock,thanks)
+    const scene=action(layout,p,t,clock,thanks)
+    const spot={...scene.spot}
+    let {clip,shadow:shade,opacity,question:ask,pop:burst}=scene
     // One uninterrupted flight back to the laptop, without replaying the flash.
     if(returning&&returnFlight<1) {
       const u=returnFlight
@@ -229,11 +242,32 @@ export function startStory(){
       p.yaw=.09-.57*u
       p.tilt=-.19*arch
     }
+    if(flight){
+      const {from,to,start,home}=flight
+      const elapsed=stamp()-start
+      const u=clamp(elapsed/(home?.74:.46)), arch=4*u*(1-u)
+      const travel=ease(0,1,u)
+      Object.assign(p,base())
+      p.leap=Math.sqrt(arch)
+      p.tilt=.17*arch
+      p.laptop=p.sit=home?ease(.71,1,u):0
+      p.yaw=-.48*p.sit
+      spot.x=mix(from.x,to.x,travel)
+      spot.y=scrollY+mix(from.y,to.y,travel)-arch*Math.min(114,innerHeight*.12)
+      spot.size=mix(from.size,to.size,home?travel:u*u)
+      shade=ask=burst=0
+      opacity=clip=1
+      if(home&&u===1) {
+        flight=undefined
+        t=.808
+      }
+    }
     const {x,y,size}=spot
-    const resting=t===0
+    const resting=t===0&&!flight
+    lastSpot=resting||!opacity?undefined:{x,y:y-scrollY,size}
     const coversGuide=t>0&&t<=closed&&y-size*.132>layout.dock.y
     guide.disabled=directed||t>closed||scrollY>=layout.launch||coversGuide
-    document.body.classList.toggle('in-motion',t>closed||returning&&returnFlight<1)
+    document.body.classList.toggle('in-motion',!!flight||t>closed||returning&&returnFlight<1)
     if(resting) {
       hero.style.removeProperty('transform')
       hero.style.removeProperty('opacity')
@@ -295,14 +329,21 @@ export function startStory(){
       if(goal===finish) t=10.62
       else if(goal===end) t=6.25
       else if(goal>0) t=Math.max(0,goal-1.25)
+      if(arrival&&location.hash==='#top'&&goal===0){
+        const desk=layout.desk
+        flight={from:center(el('.brand')),to:{...desk,y:desk.y+desk.size*.132},start:stamp(),home:true}
+      } else if(arrival&&location.hash==='#projects'&&goal>0){
+        t=arrival.from==='taqvo'?5.62:3.26
+      }
     }
+    if(flight?.home&&scrollY>3) flight=undefined
     if(returning) {
       const duration=stamp()-returnTime
       returnFlight=ease(0,1.19,duration)
       window.scrollTo({top:returnY*(1-returnFlight),behavior:'instant'})
       t=returnFlight<1?1.25:.808*(1-ease(1.19,1.91,duration))
       if(t===0) {returning=false;returnFlight=0}
-    } else {
+    } else if(!flight) {
       advance(goal,dt)
       if(directed) {
         window.scrollTo({top:cameraY(layout,t),behavior:'instant'})
@@ -311,7 +352,7 @@ export function startStory(){
     }
     thanks=sent<0?-1:stamp()-sent
     render(thanks)
-    if((goal!==t&&!paused)||returning||directed||idling()||
+    if((goal!==t&&!paused)||flight||returning||directed||idling()||
       (played&&stamp()<hintTime+.2)||(thanks>=0&&thanks<3.25)) schedule()
   }
   el('.footer a').addEventListener('click',e=>{
@@ -336,6 +377,7 @@ export function startStory(){
     hero.style.removeProperty('transform')
     hero.style.removeProperty('opacity')
     returning=false
+    flight=undefined
     t=0
     first=true
     film(0)
@@ -363,6 +405,7 @@ export function startStory(){
           draw=()=>{
             let frame=Math.min(156,Math.round(t*12))
             if(t===finish) frame=thanks>=.78&&thanks<3?167:156+Math.floor(clock*10)%10
+            if(flight) frame=14
             context.clearRect(0,0,240,240)
             context.drawImage(sheet,frame%12*240,Math.floor(frame/12)*240,240,240,0,0,240,240)
           }

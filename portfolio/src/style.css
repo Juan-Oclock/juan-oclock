@@ -287,3 +287,17 @@ h2:hover .heading-mark { transform: rotate(4deg) }
   .brand { font-size: 17px }
   .brand :is(img, .juan-clock) { width: 25px }
 }
+
+/* The phone is the shared surface between a preview and the interactive demo. */
+@media (prefers-reduced-motion:no-preference) {
+  html[data-departing=caloriecue] .calorie .phone,
+  html[data-departing=taqvo] .taqvo .phone:not(.second),
+  html[data-arrived=caloriecue] .calorie .phone,
+  html[data-arrived=taqvo] .taqvo .phone:not(.second),
+  .case-art .device-tilt { view-transition-name: project-phone }
+  html:is([data-departing=caloriecue],[data-departing=taqvo]) .device-tilt { view-transition-name: none }
+  html:is([data-departing=caloriecue],[data-departing=taqvo]) .next-project .icon { view-transition-name: project-phone }
+  .header { view-transition-name: navigation }
+  ::view-transition-group(project-phone) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .23s }
+}

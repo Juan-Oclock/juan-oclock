@@ -99,8 +99,6 @@ main .pill:hover .icon { transform: translate(2px,-2px) }
 [data-app=taqvo] .app-action:not(.secondary) { background: #c5f93a; color: #10110e }
 .route-map { background: #101612 }
 .route-map img { object-position: 38% 42% }
-.locator { position: absolute; left: 47%; top: 40%; width: 7cqw; height: 7cqw; background: #c5f93a; border: 1cqw solid #151615; border-radius: 50%; box-shadow: 0 0 0 5cqw #bfef4877, 0 0 0 11cqw #bfef483d }
-.locator::after { content: ""; position: absolute; inset: -2cqw; border-radius: inherit; animation: beacon 1.8s infinite }
 .run-badge { position: absolute; top: 3cqw; right: 3cqw; background: #080a0be3; border-radius: 10cqw; padding: 2cqw 3cqw; display: flex; align-items: center; gap: 2cqw; font-size: 4.2cqw; font-weight: 680 }
 .run-badge i { background: #c5f93a; width: 2cqw; height: 2cqw; border-radius: 50% }
 .demo-screen:not([data-screen=recap]) .run-badge i { animation: beacon 2s ease-out infinite }
