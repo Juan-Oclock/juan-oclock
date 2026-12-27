@@ -5,6 +5,7 @@
     .juan-clock { --juan-cycle: 4s; --headphone-orange: #f04b0e }
     /* With motion disabled, hold the orange clock at one o'clock. */
     .juan-clock .dial { fill: white }
+    [data-theme="dark"] .juan-clock .rest-face { stroke: #aaa; stroke-width: 1.3 }
     .juan-clock .chime { stroke: var(--headphone-orange); opacity: 0 }
     .juan-clock .smile { transform: translateY(4px) scale(.62) }
     .juan-clock .minute { transform: translate(0,1.4px) scale(.64,1.4) }
@@ -13,6 +14,7 @@
     /* The wink ends at 87%, leaving a short beat before the next turn. */
     @media (prefers-reduced-motion: no-preference) {
       .juan-clock .dial { animation: juan-tilt var(--juan-cycle) ease-in-out infinite }
+      .juan-clock .orange-sweep { animation: juan-sweep var(--juan-cycle) ease-in-out infinite }
       .juan-clock .smile { animation: juan-smile var(--juan-cycle) ease-in-out infinite }
       .juan-clock .ticks, .juan-clock .pin { animation: juan-reveal var(--juan-cycle) ease-in-out infinite }
       .juan-clock .minute { animation: juan-minute var(--juan-cycle) ease-in-out infinite }
@@ -25,6 +27,10 @@
       13.8%, 34.5%, 45%, 66% { transform: rotate(0deg) scale(1) }
       38.4% { transform: rotate(0deg) scale(1.09) }
       78% { transform: rotate(-17deg) scale(1.04) }
+    }
+    @keyframes juan-sweep {
+      0%, 4.8%, 78%, 100% { transform: scale(0) }
+      13.8%, 66% { transform: scale(1.005) }
     }
     @keyframes juan-smile {
       0%, 4.8%, 78%, 100% { transform: translateY(0) scale(1) }
@@ -73,8 +79,11 @@
   </defs>
   <g transform="translate(24 24)">
     <g class="dial">
-      <circle class="clock-face" r="22.5" fill="url(#juan-earcup) #f04b0e" stroke="url(#juan-rim)" stroke-width="1"/>
-      <path d="M-19 -9A21 21 0 0 1 -6 -20" fill="none" stroke="#ffddc8" stroke-width="1.2" stroke-linecap="round" opacity=".64"/>
+      <circle class="rest-face" r="23" fill="#000"/>
+      <g class="orange-sweep">
+        <circle class="clock-face" r="22.5" fill="url(#juan-earcup) #f04b0e" stroke="url(#juan-rim)" stroke-width="1"/>
+        <path d="M-19 -9A21 21 0 0 1 -6 -20" fill="none" stroke="#ffddc8" stroke-width="1.2" stroke-linecap="round" opacity=".64"/>
+      </g>
       <g class="ticks" fill="white">
         <path d="M0 -19.5v2 M19.5 0h-2 M0 19.5v-2 M-19.5 0h2" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4"/>
         <circle cx="9.5" cy="-16.45" r="1.3"/><circle cx="16.45" cy="-9.5" r="1.3"/>
