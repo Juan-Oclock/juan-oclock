@@ -9,7 +9,17 @@
       37.5%, 100% { transform: rotate(360deg) }
     }
   </style>
-  <circle cx="24" cy="24" r="23.5" fill="#f34d06"/>
+  <defs>
+    <radialGradient id="juan-earcup" cx="34%" cy="21%" r="80%">
+      <stop stop-color="#fc6a31"/>
+      <stop offset=".28" stop-color="#fd5808"/>
+      <stop offset=".58" stop-color="#f04b0e"/>
+      <stop offset=".82" stop-color="#e44602"/>
+      <stop offset=".96" stop-color="#c63403"/>
+      <stop offset="1" stop-color="#9e1c04"/>
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="24" r="23.5" fill="url(#juan-earcup)"/>
   <circle cx="24" cy="5" r="1.8"/>
   <circle cx="43" cy="24" r="1.8"/>
   <circle cx="24" cy="43" r="1.8"/>

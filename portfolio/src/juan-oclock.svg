@@ -2,11 +2,9 @@
   <style>
     /* Leave room for the chime when the file is opened outside the header. */
     :root.juan-clock > g { transform: translate(24px,24px) scale(.68) }
-    .juan-clock { --juan-cycle: 4s; --headphone-orange: #f34d06 }
+    .juan-clock { --juan-cycle: 4s; --headphone-orange: #f04b0e }
     /* With motion disabled, hold the orange clock at one o'clock. */
     .juan-clock .dial { fill: white }
-    .juan-clock .clock-face { fill: var(--headphone-orange) }
-    [data-theme="dark"] .juan-clock .rest-face { stroke: #aaa; stroke-width: 1.3 }
     .juan-clock .chime { stroke: var(--headphone-orange); opacity: 0 }
     .juan-clock .smile { transform: translateY(4px) scale(.62) }
     .juan-clock .minute { transform: translate(0,1.4px) scale(.64,1.4) }
@@ -15,7 +13,6 @@
     /* The wink ends at 87%, leaving a short beat before the next turn. */
     @media (prefers-reduced-motion: no-preference) {
       .juan-clock .dial { animation: juan-tilt var(--juan-cycle) ease-in-out infinite }
-      .juan-clock .clock-face { animation: juan-sweep var(--juan-cycle) ease-in-out infinite }
       .juan-clock .smile { animation: juan-smile var(--juan-cycle) ease-in-out infinite }
       .juan-clock .ticks, .juan-clock .pin { animation: juan-reveal var(--juan-cycle) ease-in-out infinite }
       .juan-clock .minute { animation: juan-minute var(--juan-cycle) ease-in-out infinite }
@@ -28,10 +25,6 @@
       13.8%, 34.5%, 45%, 66% { transform: rotate(0deg) scale(1) }
       38.4% { transform: rotate(0deg) scale(1.09) }
       78% { transform: rotate(-17deg) scale(1.04) }
-    }
-    @keyframes juan-sweep {
-      0%, 4.8%, 78%, 100% { transform: scale(0) }
-      13.8%, 66% { transform: scale(1.005) }
     }
     @keyframes juan-smile {
       0%, 4.8%, 78%, 100% { transform: translateY(0) scale(1) }
@@ -61,10 +54,27 @@
       54%, 100% { opacity: 0; transform: scale(1.18) }
     }
   </style>
+  <defs>
+    <!-- Highlights, midtones and shadows sampled from Juan's headphones. -->
+    <radialGradient id="juan-earcup" cx="34%" cy="21%" r="80%">
+      <stop stop-color="#fc6a31"/>
+      <stop offset=".28" stop-color="#fd5808"/>
+      <stop offset=".58" stop-color="#f04b0e"/>
+      <stop offset=".82" stop-color="#e44602"/>
+      <stop offset=".96" stop-color="#c63403"/>
+      <stop offset="1" stop-color="#9e1c04"/>
+    </radialGradient>
+    <linearGradient id="juan-rim" x1="35%" y1="0%" x2="58%" y2="100%">
+      <stop stop-color="#ffaf81"/>
+      <stop offset=".24" stop-color="#f96328"/>
+      <stop offset=".72" stop-color="#ca3c10"/>
+      <stop offset="1" stop-color="#9e1c04"/>
+    </linearGradient>
+  </defs>
   <g transform="translate(24 24)">
     <g class="dial">
-      <circle class="rest-face" r="23" fill="#000"/>
-      <circle class="clock-face" r="23"/>
+      <circle class="clock-face" r="22.5" fill="url(#juan-earcup) #f04b0e" stroke="url(#juan-rim)" stroke-width="1"/>
+      <path d="M-19 -9A21 21 0 0 1 -6 -20" fill="none" stroke="#ffddc8" stroke-width="1.2" stroke-linecap="round" opacity=".64"/>
       <g class="ticks" fill="white">
         <path d="M0 -19.5v2 M19.5 0h-2 M0 19.5v-2 M-19.5 0h2" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4"/>
         <circle cx="9.5" cy="-16.45" r="1.3"/><circle cx="16.45" cy="-9.5" r="1.3"/>
