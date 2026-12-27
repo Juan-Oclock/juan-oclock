@@ -135,6 +135,12 @@ function drawEye(c: Ctx, eye: typeof sockets[number], gazeX: number, gazeY: numb
   c.restore()
 }
 
+// Both rigs share the same eyes, including the lids and specular highlights.
+export function expression(c:Ctx, gaze:number, down:number, blink:number, wink:number){
+  drawEye(c,sockets[0],gaze,down,blink)
+  drawEye(c,sockets[1],gaze,down,Math.max(blink,wink))
+}
+
 export function animatePortrait(parent: HTMLElement) {
   const picture = parent.querySelector('img')!
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -173,6 +179,7 @@ export function animatePortrait(parent: HTMLElement) {
       targetX = dx/distance
       targetY = dy/distance
     }
+    if (parent.classList.contains('departing')) { targetX = -.48; targetY = .97 }
     const speed = 1 - Math.exp(-dt * 17)
     if (repaint || blink !== lastBlink || Math.abs(targetX-x)+Math.abs(targetY-y) > .001) {
       x += (targetX-x)*speed

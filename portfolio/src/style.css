@@ -168,7 +168,7 @@ h2:hover .heading-mark { transform: rotate(4deg) }
 .clip video { width: 100%; height: auto }
 .video-toggle { position: absolute; bottom: 8px; right: 8px; width: 38px; height: 38px; background: #161613bd; color: white; font-size: 14px }
 .video-toggle[aria-pressed=true] .play, .video-toggle[aria-pressed=false] .pause { display: none }
-.bio p { font-size: clamp(17px,1.38vw,20px); margin-top: 1em }
+.bio p { font-size: clamp(17px,1.38vw,20px); margin-top: 1em; text-wrap: pretty }
 .bio h2 { margin-bottom: .65em }
 .contact { background: var(--surface) }
 .contact-inner { align-items: start; padding-block: clamp(72px,7.5vw,116px) }

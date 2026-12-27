@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f9f9f6" />
     <title>Juan Oclock — Software Developer</title>
-    <meta name="description" content="I’m Juan, a software developer and dad building apps for iOS and the web. Take a look at CalorieCue, Taqvo and what I’m working on next." />
+    <meta name="description" content="I’m Juan Oclock, a software developer and dad. I build apps for iOS and the web. Try logging lunch in CalorieCue or following a run in Taqvo." />
     <meta name="author" content="Juan Oclock" />
     <link rel="canonical" href="https://www.juan-oclock.com/" />
     <meta property="og:title" content="Juan Oclock — Software Developer" />
-    <meta property="og:description" content="Dad, curious builder, and creator of CalorieCue and Taqvo." />
+    <meta property="og:description" content="I build apps for iOS and the web. The guy in the headphones has one job. Sit still." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.juan-oclock.com/" />
     <meta property="og:image" content="https://www.juan-oclock.com/images/share.jpg" />
@@ -22,6 +22,7 @@
       } catch {}
     </script>
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/story.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body id="top">
@@ -34,15 +35,19 @@
             <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18Q7 10 7 3M15 22Q21 13 26 10M20 31Q28 28 33 28"/></svg>
           </div>
           <h1 id="headline">Software<br />Developer<span>.</span></h1>
-          <p>I’m a dad and curious builder turning coffee and questionable ideas into apps for iOS and the web.</p>
+          <p>I build apps for iOS and the web.<br />His only job is to <span class="ink-mark sit-still">sit still.</span></p>
           <div class="hero-links">
-            <a class="pill projects-link" href="#projects">View projects<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-            <a href="#about" class="about-link">More about me
+            <a class="pill projects-link" href="#projects">See my work<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a href="#about" class="about-link">Meet the real Juan
               <svg aria-hidden="true" viewBox="0 0 136 12" preserveAspectRatio="none"><path d="M3 9Q59 -1 133 5Q96 4 44 10"/></svg>
             </a>
           </div>
         </div>
         <div class="scene" role="group" aria-label="Juan’s desk">
+          <button class="watch-story handwriting" type="button" hidden>
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M11 8.5v11l9-5.5Z"/></svg>
+            Watch him try<span class="sr-only"> — play story</span>
+          </button>
           <div class="portrait">
             <img width="1254" height="1254" src="/images/juan-3d.webp" alt="A toy version of Juan wearing orange headphones, coding on his laptop." fetchpriority="high" draggable="false" />
           </div>
@@ -82,7 +87,7 @@
               <path d="M7 18h35a4 4 0 0 1 4 4.5l-2 15a5 5 0 0 1-5 4.5H9a5 5 0 0 1-5-4.5L2 22.5A4 4 0 0 1 7 18Z"/>
               <path class="mark-face" d="M20 25v2m8-2v2m-11 4q7 10 14 0"/>
             </svg>
-            Selected projects
+            Apps I’ve built
           </h2>
           <div class="views" role="group" aria-label="Project layout">
             <button type="button" data-view="grid" aria-label="Grid view" title="Grid view" aria-pressed="true">
@@ -108,7 +113,7 @@
             </div>
             <div class="description">
               <h3>CalorieCue</h3>
-              <p>Log a meal with a photo and track your daily calories.</p>
+              <p>Estimate calories from a photo of your meal. Preferably <span class="ink-mark first-bite">before the first bite.</span></p>
               <span class="visit"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg><span class="sr-only">Explore the CalorieCue case study</span></span>
             </div>
           </a>
@@ -124,7 +129,7 @@
             </div>
             <div class="description">
               <h3>Taqvo</h3>
-              <p>Track a run or hike and share your live route with someone you trust.</p>
+              <p>Track your run or hike. Let someone follow along live <span class="ink-mark couch">from the couch.</span></p>
               <span class="visit"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg><span class="sr-only">Explore the Taqvo case study</span></span>
             </div>
           </a>
@@ -132,13 +137,33 @@
       </section>
       <section class="about wrap" id="about" aria-labelledby="about-title">
         <div class="photos">
-          <img class="photo" src="/images/juan.webp" alt="Juan sitting on a sofa next to a clock" width="1487" height="1058" loading="lazy" />
-          <div class="clip">
-            <video src="/images/about.mp4" muted loop playsinline preload="none" poster="/images/poster.jpg" width="720" height="1280" aria-label="Juan pointing at the camera"></video>
-            <button type="button" class="video-toggle" aria-label="Play video" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path class="play" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/><path class="pause" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
-            </button>
+          <div class="photo-frame">
+            <img class="photo" src="/images/juan.webp" alt="Juan sitting on a sofa next to a clock" width="1487" height="1058" loading="lazy" />
+            <svg class="wall-clock" viewBox="-26 -26 52 52" aria-hidden="true">
+              <circle r="24" fill="#f4eada" stroke="#2a211a" stroke-width="2"/>
+              <circle r="19" fill="none" stroke="#312521" pathLength="120" stroke-width="4" stroke-dasharray="1.7 8.3" transform="rotate(-92)"/>
+              <path class="short-hand" stroke="#201f1b" stroke-linecap="round" stroke-width="3.6" d="M0 0V-11"/>
+              <path class="long-hand" stroke="#201f1b" stroke-linecap="round" stroke-width="2.6" d="M0 3V-16"/>
+              <circle r="2.3" fill="#ff5b23"/>
+            </svg>
+            <span class="seat" aria-hidden="true"></span>
+            <span class="face-mark" aria-hidden="true"></span>
+            <span class="shutter" aria-hidden="true"></span>
           </div>
+          <button class="clip video-toggle" type="button" aria-label="Play video" aria-pressed="false">
+            <video src="/images/about.mp4" muted playsinline preload="metadata" poster="/images/poster.jpg" width="720" height="1280" aria-label="Juan pointing at the camera"></video>
+            <span class="clip-control">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path class="play" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/><path class="pause" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
+              <svg class="icon replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1.7 8M4 4v6h6"/></svg>
+            </span>
+          </button>
+          <div class="grip" aria-hidden="true"><i></i><i></i></div>
+          <svg class="signal" viewBox="0 0 620 441" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M127 331C211 242 34 169 102 117C165 68 161 154 109 106C45 45 248 15 333 41S523 71 565 28"/>
+            <circle r="6" fill="#ff6421"/>
+          </svg>
+          <div class="punchline handwriting" aria-hidden="true">It’s Juan O’clock!</div>
+          <span class="puzzle-hint handwriting" aria-hidden="true">Replay for a spare pair</span>
         </div>
         <div class="bio">
           <h2 id="about-title">
@@ -146,24 +171,26 @@
               <path d="M24 3C11 3 2 11 2 22c0 6 3 11 8 15l-2 7q-.5 2 2 1l10-5 4 .3c13 0 22-7.5 22-18.3S37 3 24 3Z"/>
               <path class="mark-face" d="M19 15v4m9-2h4M14 24q9 14 20 0"/>
             </svg>
-            About me
+            Which Juan?
           </h2>
-          <p>I’m Juan. I build software by day and squeeze in side projects between packing lunchboxes and negotiating bedtime with my daughter.</p>
-          <p>CalorieCue and Taqvo made it to the App Store. My next idea is a web app. So far it’s a collection of open tabs I’m afraid to close.</p>
-          <p>When I can get away from the keyboard, I lift weights, hike, and try to hit 10,000 steps. I’m pretty sure parenting should count as cardio.</p>
+          <p><span class="ink-mark three">All three.</span> At home, I go by Dad.</p>
+          <p>I write software for a living. I built CalorieCue and Taqvo in the gap between my daughter’s bedtime and mine. She negotiates the start time.</p>
+          <p>Both apps are on the App Store now. When the laptop closes, I lift weights, hike and aim for 10,000 steps a day. The little guy’s steps don’t count. I checked.</p>
         </div>
       </section>
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap contact-inner">
           <div class="contact-copy">
-            <h2 id="contact-title">Let’s talk<span>.</span></h2>
-            <p>Have an idea for an app or a really good dad joke? I’d love to hear it.</p>
+            <h2 id="contact-title">Say hello<span>.</span></h2>
+            <p>Tell me what you’re building or where you’re stuck.</p>
+            <div class="landing" aria-hidden="true"></div>
+            <span class="sign-off handwriting" aria-hidden="true">He waves. I write back.</span>
           </div>
           <form class="contact-form" action="/api/contact" method="post">
             <label hidden>Leave this field empty<input name="website" autocomplete="off" tabindex="-1" /></label>
             <label>Your name<input required name="name" maxlength="100" autocomplete="name" placeholder="Your name" /></label>
             <label>Your email<input required type="email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com" /></label>
-            <label class="message">Message<textarea required name="message" maxlength="1500" rows="4" placeholder="What’s on your mind?"></textarea></label>
+            <label class="message">Message<textarea required name="message" maxlength="1500" rows="4" placeholder="I’ve been thinking about…"></textarea></label>
             <button class="pill send" type="submit"><span>Send message</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
             <p class="form-status" role="status"></p>
           </form>
@@ -171,5 +198,22 @@
       </section>
     </main>
     <!-- footer -->
+    <div class="traveller" hidden aria-hidden="true">
+      <div class="footprint"></div>
+      <canvas></canvas>
+      <div class="question handwriting">Me?</div>
+      <div class="pop"></div>
+    </div>
+    <button class="skip-story" type="button" hidden>Stop story <span aria-hidden="true">×</span></button>
+    <div class="airmail" hidden aria-hidden="true">
+      <svg viewBox="0 0 60 48" fill="#ff5b23"><path d="M1 18 59 1 35 46 22 31 13 39 14 26Z"/><path d="m13 39 1-13L59 1 22 31Z" fill="#be3508"/><path d="M14 26 59 1 20 30Z" fill="#ffbd87"/></svg>
+    </div>
+    <button class="shades" type="button" hidden aria-label="Put the sunglasses on Juan’s photo">
+      <svg viewBox="0 0 108 46" aria-hidden="true">
+        <path fill="#0e0d10" d="M0 5Q9 -2 36 2Q53 6 56 5Q83 -2 107 5L108 13Q103 14 102 22Q100 43 82 43Q62 43 59 24Q54 9 49 24Q46 44 27 43Q7 43 6 22Q5 14 0 13Z"/>
+        <path fill="none" stroke="white" opacity=".4" stroke-linecap="round" stroke-width="2.4" d="m13 19 9-10m-6 16L30 9m38 10 9-10m-6 16L85 9"/>
+      </svg>
+    </button>
+    <p class="sr-only story-status" role="status"></p>
   </body>
 </html>

@@ -1,0 +1,103 @@
+/* The traveller has its own tiny transparent viewport. Nothing travelling over
+   the page can consume a click meant for a link, toy, or form field. */
+.traveller, .airmail { position: fixed; pointer-events: none; z-index: 9; left: 0; top: 0; will-change: transform; transform-origin: 0 0 }
+.traveller { width: 300px; height: 300px }
+.traveller canvas { width: 100%; display: block; filter: drop-shadow(1px 3px 3px #29150221) }
+.footprint { position: absolute; top: 82%; left: 21%; width: 58%; height: 10%; background: radial-gradient(ellipse,#2514029c 0%,#2815023d 42%,transparent 70%) }
+.question { position: absolute; top: 1%; left: 66%; background: #fffdf5; color: #191817; padding: 5px 19px 10px; border-radius: 50%; font-size: 41px; box-shadow: 0 2px 15px #35200929; transform: rotate(9deg) }
+.question::after { content: ""; position: absolute; left: 12%; bottom: -6%; border: 9px solid transparent; border-left-color: #fffdf5; transform: rotate(16deg) }
+.pop { position: absolute; inset: 23% 12% 17%; background: repeating-conic-gradient(from 14deg, var(--orange) 0 4deg, transparent 4deg 40deg); mask-image: radial-gradient(ellipse,transparent 55%,black 56% 66%,transparent 67%) }
+.airmail { width: 52px; filter: drop-shadow(0 4px 4px #481c101f) }
+.watch-story:not([hidden]), .skip-story:not([hidden]) { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap }
+.watch-story { position: absolute; z-index: 3; width: max-content; font-size: clamp(22px,1.85vw,30px); left: 53%; bottom: -4px; transform: translate(-50%,100%) rotate(-3deg); padding: 9px 12px }
+.watch-story svg { width: .98em; fill: var(--ink); transition: transform .25s, fill .25s }
+.watch-story path { fill: var(--paper) }
+.watch-story:hover svg { transform: scale(1.18); fill: var(--orange) }
+/* Draw over the words without reflowing the text or moving the jump targets. */
+.ink-mark { position: relative; white-space: nowrap }
+.with-juan .ink-mark::after {
+  content: ""; position: absolute; pointer-events: none; inset: auto -3% -.28em;
+  height: .25em; border-top: .15em solid var(--orange); border-radius: 51%;
+  transform: rotate(-2deg); clip-path: inset(0 calc(100% - var(--written,0) * 100%) 0 0);
+}
+.with-juan .sit-still::after { bottom: 21%; height: .32em; transform: rotate(-6deg); border-radius: 40% 70% 0 0; border-width: .14em }
+.sign-off { display: none }
+.with-juan .sign-off {
+  display: block; position: absolute; bottom: 22%; left: 48%; font-size: clamp(23px,2.1vw,32px);
+  color: var(--ink); text-wrap: balance;
+  rotate: -5deg; clip-path: inset(-20% calc(100% - var(--written,0) * 105%) -25% -3%);
+}
+.actions:has(.skip-story:not([hidden])) .talk { display: none }
+.skip-story { border-radius: 99px; height: 46px; padding: 0 20px; background: var(--ink); color: var(--paper); font-weight: 620; font-size: 14px }
+.skip-story span { font-size: 21px; line-height: 1 }
+.in-motion .portrait { visibility: hidden }
+.in-motion :is(.hint,.stars) { opacity: 0 }
+.in-motion .watch-story { opacity: 0; pointer-events: none }
+.in-motion .watch-story:focus-visible { opacity: 1 }
+.stars { transition: opacity .25s }
+.photo-frame { position: relative; transform: rotate(-3deg); border-radius: 20px; overflow: hidden }
+.photo-frame .photo { aspect-ratio: 1487/1058; transform: none }
+.photos { position: relative; container-type: inline-size; margin: 0 3% 8% 3% }
+.wall-clock { width: 8.47%; position: absolute; top: 4%; left: 88.66%; opacity: 0; transform: rotate(3deg) }
+.seat, .face-mark { position: absolute; left: 42.5%; top: 61.5%; pointer-events: none }
+.face-mark { left: 69.7%; top: 26.7% }
+.shutter { position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 26%,#fffbd5, #fff8ee 18%, #ffb68166 65%,transparent); opacity: 0 }
+.clip.video-toggle { display: block; width: 31%; height: auto; border: clamp(3px,.8cqw,5px) solid white; left: -4%; bottom: -15%; border-radius: 3cqw; box-shadow: 0 1.5cqw 5cqw #31190e38; background: #181411; transform: rotate(7deg); z-index: 2; transition: box-shadow .25s; overflow: hidden }
+.clip:hover { box-shadow: 0 1.5cqw 5cqw #31190e38,0 0 0 .55cqw var(--orange) }
+.clip-control { position: absolute; bottom: 5%; right: 7%; background: #171613d9; color: #fff; border-radius: 50%; display: grid; place-items: center; width: clamp(27px,7cqw,42px); aspect-ratio: 1 }
+.clip-control .icon { width: 48%; height: 48% }
+.clip-control .replay, .played-once .clip-control .icon:first-child { display: none }
+.played-once .clip-control .replay { display: block }
+.signal { position: absolute; pointer-events: none; inset: 0; width: 100%; overflow: visible; opacity: 0; z-index: 3 }
+.signal path { stroke: #ff6221; stroke-width: 5; stroke-dasharray: 1; stroke-linecap: round; filter: drop-shadow(0 1px 3px #ffc869) }
+.punchline, .puzzle-hint { position: absolute; opacity: 0; pointer-events: none; white-space: nowrap; text-align: center; left: 30%; width: 70%; top: 103%; font-size: 7cqw; transform: rotate(-4deg) }
+.punchline::after { content: ""; position: absolute; width: 44%; height: 17%; border-top: .65cqw solid var(--orange); border-radius: 50%; bottom: -33%; right: 14% }
+.puzzle-hint { font-size: 5.6cqw; transition: opacity .24s }
+.puzzle-hint::before { content: "↶"; display: inline-block; transform: rotate(-32deg); margin-right: .35em }
+.photos.show-hint .puzzle-hint { opacity: 1 }
+.shades { position: fixed; padding: 0; z-index: 19; left: 0; top: 0; line-height: 0; filter: drop-shadow(0 1px 2px #13080460); cursor: grab; touch-action: none; transform-origin: 50% 50% }
+.shades::before { content: ""; position: absolute; inset: -12px -8px }
+.shades svg { pointer-events: none; width: 100% }
+.shades:active { cursor: grabbing }
+.shades.flying { pointer-events: none }
+.shades.placed { position: absolute; left: 69.7%; top: 26.7%; width: 8.6%; transform: translate(-50%,-50%) rotate(5deg); z-index: 1 }
+.shades.placed svg { transform: perspective(55px) rotateY(-28deg) }
+.contact-copy { position: relative }
+.with-juan .landing { width: clamp(160px,16vw,242px); aspect-ratio: 1.15; margin-left: 6%; margin-top: -1rem }
+@media(max-width:760px){
+  .skip-story { height: 38px; padding: 0 10px; font-size: 13px }
+  .hero:has(.watch-story:not([hidden])) { padding-bottom: 65px }
+  .photos { grid-row: 1; margin: 2% 3% 24% 6%; width: 90% }
+  .bio { grid-row: 2 }
+  .with-juan .contact-copy { padding-right: 27% }
+  .with-juan .contact-copy h2 { font-size: min(13vw,78px) }
+  .with-juan .contact-copy p { font-size: clamp(16px,4.1vw,20px); margin-bottom: 0 }
+  .with-juan .landing { position: absolute; width: 35%; right: -1.5%; bottom: 0; margin: 0; aspect-ratio: .85 }
+  .with-juan .sign-off { position: static; margin-top: .55em; width: fit-content; font-size: clamp(20px,5.5vw,29px) }
+}
+/* On short phones put the invitation above Juan so scrolling to find it
+   doesn't start the jump before the visitor can tap it. */
+@media (max-width:760px) and (max-height:780px) {
+  .hero:has(.watch-story:not([hidden])) { padding-bottom: 42px }
+  .scene:has(.watch-story:not([hidden])) { margin-top: 66px }
+  .watch-story { top: -34px; bottom: auto; left: 50%; transform: translate(-50%,-50%) rotate(-3deg) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .watch-story, .traveller, .airmail, .skip-story { display: none !important }
+}
+
+.watch-story:disabled { opacity: 0; pointer-events: none }
+.grip { position: absolute; top: 29.3%; left: 3.4%; width: 19.7%; z-index: 10; display: flex; justify-content: space-between; transform: rotate(7deg); opacity: 0; pointer-events: none }
+.grip i { width: 1.56cqw; height: 3.05cqw; border-radius: 1.1cqw; background: linear-gradient(110deg,#ffce89,#e89559 58%,#964421); box-shadow: 0 .42cqw .65cqw #4f150979; position: relative }
+.grip i::before, .grip i::after { position: absolute; content: ""; width: 101%; height: 88%; left: -94%; top: 5%; background: inherit; border-radius: inherit; box-shadow: inherit }
+.grip i::after { left: 94%; height: 80%; top: 9% }
+@media (min-width:761px) and (max-width:1080px) {
+  .photos { margin-inline: 4% }
+  .with-juan .sign-off { left: 54%; bottom: 17% }
+}
+@media (max-width:352px) {
+  .skip-story:not([hidden]) { font-size: 12px; padding: 0 7px; gap: 4px }
+}
+
+.shades.placed::after { content: ""; position: absolute; top: 27%; height: 10%; width: 25%; left: 86%; background: #121116; border-radius: 4px; transform: rotate(-12deg) }
+.story-preview { color: var(--body); grid-column: 1 / -1; font-size: 14px; font-weight: 530 }

@@ -1,4 +1,5 @@
 import './site'
+import { startStory } from './story'
 import { animatePortrait } from './portrait'
 import { wireToys } from './interactions'
 
@@ -9,26 +10,21 @@ views.forEach(button => button.addEventListener('click', () => {
   views.forEach(view => view.setAttribute('aria-pressed', String(view === button)))
 }))
 
-const video = document.querySelector('video')!
-const play = document.querySelector('.video-toggle')!
-play.addEventListener('click', async () => {
-  if (!video.paused) return video.pause()
-  try { await video.play() } catch { video.controls = true }
-})
-function showPlayback() {
-  play.setAttribute('aria-pressed', String(!video.paused))
-  play.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video')
-}
-video.addEventListener('play', showPlayback)
-video.addEventListener('pause', showPlayback)
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) video.pause()
-}).observe(video)
+const celebrate = startStory()
 
 const form = document.querySelector<HTMLFormElement>('.contact-form')!
 const feedback = form.querySelector('.form-status')!
 const send = form.querySelector('button')!
 const label = send.querySelector('span')!
+// The opt-in local walkthrough can trigger the final scene with no mail delivery.
+const preview = import.meta.env.DEV && new URLSearchParams(location.search).has('demo')
+if (preview) {
+  const notice = document.createElement('p')
+  notice.className = 'story-preview'
+  notice.textContent = 'Local demo only. Try the form to see Juan catch your message. No email will be sent.'
+  label.textContent = 'Preview send'
+  form.prepend(notice)
+}
 
 function newSubmissionId() {
   if (crypto.randomUUID) return crypto.randomUUID()
@@ -52,6 +48,11 @@ form.addEventListener('submit', async (event) => {
     feedback.textContent = 'Please include your name and a message.'
     return
   }
+  if (preview) {
+    feedback.textContent = 'Preview complete. No email was sent.'
+    celebrate()
+    return
+  }
   const currentBody = JSON.stringify(fields)
   if (currentBody !== lastBody) {
     lastBody = currentBody
@@ -73,6 +74,7 @@ form.addEventListener('submit', async (event) => {
     form.reset()
     lastBody = ''
     feedback.textContent = 'Message sent. Thanks for saying hello!'
+    celebrate()
   } catch {
     feedback.textContent = 'I couldn’t confirm delivery. Your message is still here. Please try again in a moment.'
   } finally {
