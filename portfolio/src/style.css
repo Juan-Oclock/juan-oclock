@@ -183,7 +183,7 @@ h2:hover .heading-mark { transform: rotate(4deg) }
 .form-status { color: var(--body); font-size: 15px }
 .form-status:empty { display: none }
 .footer { display: flex; justify-content: space-between; align-items: center; padding-block: 32px; font-weight: 550; font-size: 15px; letter-spacing: -.018em }
-.footer img { margin-right: .4em }
+.footer :is(img, .juan-clock) { width: 27px; height: 27px; flex: none; margin-right: .4em }
 .footer > span { gap: .24em }
 .footer .icon { margin-left: .6em; transform: rotate(180deg) }
 

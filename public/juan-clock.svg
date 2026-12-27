@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="white">
+  <style>
+    /* The first frame is also the icon when a tab displays a still image. */
+    @media (prefers-reduced-motion: no-preference) {
+      .minute { transform-origin: 24px 24px; animation: sweep 4s ease-in-out infinite }
+    }
+    @keyframes sweep {
+      0%, 13.8% { transform: rotate(0deg) }
+      37.5%, 100% { transform: rotate(360deg) }
+    }
+  </style>
+  <circle cx="24" cy="24" r="23.5" fill="#f34d06"/>
+  <circle cx="24" cy="5" r="1.8"/>
+  <circle cx="43" cy="24" r="1.8"/>
+  <circle cx="24" cy="43" r="1.8"/>
+  <circle cx="5" cy="24" r="1.8"/>
+  <g fill="none" stroke="white" stroke-linecap="round">
+    <path d="M14.8 30.2a10 10 0 0 0 18.4 0" stroke-width="3.8"/>
+    <path class="minute" d="M24 24V11" stroke-width="4"/>
+    <path d="M24 24l5.3-9.18" stroke-width="4.5"/>
+  </g>
+  <circle cx="24" cy="24" r="2.7"/>
+</svg>

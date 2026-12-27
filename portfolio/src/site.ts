@@ -66,4 +66,4 @@ theme.addEventListener('click', () => {
 updateTheme()
 
 document.querySelector('.year')!.textContent = String(new Date().getFullYear())
-animateLogo(document.querySelector('.brand')!)
+animateLogo(document.querySelector('.brand')!, document.querySelector('.footer img')!)

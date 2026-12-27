@@ -3,13 +3,14 @@
     /* Leave room for the chime when the file is opened outside the header. */
     :root.juan-clock > g { transform: translate(24px,24px) scale(.68) }
     .juan-clock { --juan-cycle: 4s; --headphone-orange: #f34d06 }
-    .juan-clock .dial { transform: rotate(-12deg); fill: white }
-    .juan-clock .clock-face { fill: var(--headphone-orange); transform: scale(0) }
+    /* With motion disabled, hold the orange clock at one o'clock. */
+    .juan-clock .dial { fill: white }
+    .juan-clock .clock-face { fill: var(--headphone-orange) }
     [data-theme="dark"] .juan-clock .rest-face { stroke: #aaa; stroke-width: 1.3 }
-    .juan-clock .chime { stroke: var(--headphone-orange) }
-    .juan-clock .minute { transform: translateX(-5.4px) }
-    .juan-clock .hour { transform: translateX(5.4px) }
-    .juan-clock .ticks, .juan-clock .pin, .juan-clock .chime { opacity: 0 }
+    .juan-clock .chime { stroke: var(--headphone-orange); opacity: 0 }
+    .juan-clock .smile { transform: translateY(4px) scale(.62) }
+    .juan-clock .minute { transform: translate(0,1.4px) scale(.64,1.4) }
+    .juan-clock .hour { transform: rotate(30deg) translate(0,1.1px) scale(.86,1.1) }
 
     /* The wink ends at 87%, leaving a short beat before the next turn. */
     @media (prefers-reduced-motion: no-preference) {
