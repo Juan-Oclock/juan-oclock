@@ -24,8 +24,8 @@ export function animateFavicon(mark: Element) {
   }
 
   const start = () => {
-    stop()
-    if (document.hidden || motion.matches) return
+    clearTimeout(timer)
+    if (motion.matches) return stop()
     if (!sheet.src) {
       sheet.src = frames
       return
@@ -33,12 +33,17 @@ export function animateFavicon(mark: Element) {
     const size = sheet.naturalHeight
     const track = mark.querySelector('.dial')?.getAnimations()[0]
     const duration = Number(track?.effect?.getComputedTiming().duration)
-    if (!size || !track || !(duration > 0)) return
+    if (!size || !track || !(duration > 0)) return stop()
     const count = sheet.naturalWidth / size
+    const origin = performance.now() - Number(track.currentTime)
 
     const update = () => {
-      // Use the header's actual animation time so replays also reset the tab.
-      const position = Number(track.currentTime) / duration * count
+      // A hidden page may not receive the media query change event until it paints.
+      if (document.hidden && motion.matches) return stop()
+      // CSS animation time can freeze in a background tab. Sample elapsed
+      // time there so throttled timers skip directly to the current frame.
+      const elapsed = document.hidden ? performance.now() - origin : Number(track.currentTime)
+      const position = elapsed / duration * count
       const index = Math.round(position) % count
       if (!cache[index]) {
         ctx.clearRect(0, 0, size, size)
@@ -46,11 +51,13 @@ export function animateFavicon(mark: Element) {
         cache[index] = canvas.toDataURL()
       }
       if (icon.href !== cache[index]) icon.href = cache[index]
-      timer = window.setTimeout(update, duration / count)
+      timer = window.setTimeout(update, document.hidden ? 250 : duration / count)
     }
     update()
-    document.head.append(icon)
-    fallbacks.forEach(link => link.remove())
+    if (!icon.isConnected) {
+      document.head.append(icon)
+      fallbacks.forEach(link => link.remove())
+    }
   }
 
   sheet.onload = () => {
@@ -58,7 +65,9 @@ export function animateFavicon(mark: Element) {
     start()
   }
   motion.addEventListener('change', start)
-  document.addEventListener('visibilitychange', start)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden || icon.isConnected) start()
+  })
   window.addEventListener('pagehide', stop)
   window.addEventListener('pageshow', event => { if (event.persisted) start() })
   start()
