@@ -1,4 +1,5 @@
 import artwork from './juan-oclock.svg?raw'
+import { animateFavicon } from './favicon'
 
 export function animateLogo(brand: HTMLAnchorElement, footerIcon: HTMLImageElement) {
   // Keeping the artwork self-contained also makes the SVG usable on its own.
@@ -8,6 +9,7 @@ export function animateLogo(brand: HTMLAnchorElement, footerIcon: HTMLImageEleme
   footerMark.querySelectorAll('style, defs').forEach(node => node.remove())
   brand.querySelector('img')!.replaceWith(mark)
   footerIcon.replaceWith(footerMark)
+  animateFavicon(mark)
 
   function replay() {
     // Only restart during the short rest after the wink.
