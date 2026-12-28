@@ -1,0 +1,45 @@
+.welcome-replay { position:relative; line-height:1; border-radius:.15em }
+.welcome-replay::after {
+  content:''; position:absolute; left:0; right:0; bottom:-.15em; height:.13em;
+  border-top:.08em solid var(--orange); border-radius:50%; transform:rotate(1deg) scaleX(0);
+  transform-origin:left; transition:transform .25s
+}
+.welcome-replay:is(:hover,:focus-visible)::after { transform:rotate(1deg) scaleX(1) }
+.welcome-shades {
+  position:absolute; width:25.75%; left:35.61%; top:21.63%; z-index:1;
+  transform:rotate(-16deg); filter:drop-shadow(0 3px 2px #431b1566);
+  transition:opacity .14s, translate .16s ease-in
+}
+.departing .welcome-shades { opacity:0; translate:0 -5% }
+.portrait.waving > :is(img,.welcome-shades) { opacity:0; transition:none }
+.wave-art { position:absolute; inset:0; width:100%; height:auto }
+[data-theme=dark] .wave-art { filter:drop-shadow(0 0 20px #fff1) }
+
+.scene.greeting .code .toy { visibility:hidden }
+.welcome-note {
+  position:absolute; z-index:3; top:2%; left:-3%; width:36%; aspect-ratio:1.7;
+  pointer-events:none; color:var(--ink); transform:rotate(-7deg); transform-origin:90% 86%;
+  font-size:min(2.07vw,31px); text-align:center; line-height:.93; letter-spacing:-.024em;
+  animation:hello-pop .42s both, hello-out .22s 6.36s forwards
+}
+.welcome-note svg {
+  width:100%; height:100%; fill:var(--paper); stroke:currentColor; stroke-width:3; stroke-linejoin:round;
+  filter:drop-shadow(2px 4px 0 var(--orange))
+}
+.welcome-note span { position:absolute; inset:0 0 5%; display:grid; place-content:center }
+.greeting .steam { animation:warm-cup 1.55s ease-in-out 3; transform-origin:50% 100% }
+@keyframes hello-pop {
+  0% { scale:.35; opacity:0 }
+  56% { scale:1.055; opacity:1 }
+  79% { scale:.985 }
+  100% { scale:1; opacity:1 }
+}
+@keyframes hello-out { to { opacity:0; scale:.83 } }
+@keyframes warm-cup {
+  0%,100% { opacity:.62 }
+  45% { opacity:1; stroke:var(--orange); transform:translateY(-10%) scale(1.14) }
+}
+@media(max-width:760px){
+  .welcome-note { font-size:min(4.58vw,24px); left:-2.4% }
+  .welcome-note svg { stroke-width:3.5 }
+}

@@ -197,7 +197,7 @@ export function animatePortrait(parent: HTMLElement) {
   }
 
   function sync() {
-    if (motion.matches || document.hidden || !visible || !picture.naturalWidth || document.querySelector('dialog[open]')) {
+    if (motion.matches || document.hidden || !visible || !picture.naturalWidth || parent.classList.contains('waving') || document.querySelector('dialog[open]')) {
       cancelAnimationFrame(frame)
       frame = 0
       eyes?.remove()
@@ -224,6 +224,7 @@ export function animatePortrait(parent: HTMLElement) {
     repaint = true
   }).observe(parent)
   parent.addEventListener('animationend',measure)
+  parent.addEventListener('portraitchange',sync)
   window.addEventListener('scroll',measure,{passive:true})
   window.addEventListener('resize',measure)
   window.addEventListener('pointermove',follow,{passive:true})

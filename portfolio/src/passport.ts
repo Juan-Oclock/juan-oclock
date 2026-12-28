@@ -2,7 +2,7 @@ import './passport.css'
 import markup from './layout/passport.html?raw'
 import { el } from './choreography'
 import { booklet, impression, names } from './passport-art'
-import { rooms, earned, stamps, readProgress, type Discovery, type Room, type Stamp } from './passport-progress'
+import { rooms, earned, stamps, readProgress, passportKey as key, walkthrough, welcomeState, type Discovery, type Room, type Stamp } from './passport-progress'
 
 const clues = {
   owl: 'Visit Built After Bedtime.',
@@ -12,7 +12,6 @@ const clues = {
   time: 'Visit all three rooms.',
 }
 const exits = { bedtime: 'fromDesk', strings: 'fromStrings', throw: 'fromThrow' }
-const key = 'juan-passport-v1'
 type View = 'index' | 'finale' | 'collect'
 
 export function setupPassport() {
@@ -44,12 +43,12 @@ export function setupPassport() {
   note.setAttribute('role','status')
   const storage = el('.pp-storage')
   const demo = import.meta.env.DEV && new URLSearchParams(location.search).get('demo')
-  const sample = demo === 'passport' || demo === 'finale' || demo === 'card'
+  const sample = walkthrough(demo)
   let shortcut: View = demo === 'finale' ? 'finale' : demo === 'card' ? 'collect' : 'index'
   let saved: Storage | undefined
   let seen: Discovery[] = []
   let serial = String(Math.floor(100000 + Math.random()*900000))
-  if (sample) seen = [...rooms,'puppet','coffee','cool']
+  if (sample) seen = sample
   else {
     try {
       saved = demo === 'trial' ? sessionStorage : localStorage
@@ -243,6 +242,8 @@ export function setupPassport() {
   })
   window.addEventListener('hashchange',sync)
   window.addEventListener('pageshow',sync)
+  const visitor = welcomeState(seen,demo)
   draw()
   sync()
+  return visitor
 }

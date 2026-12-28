@@ -71,7 +71,7 @@ export function wireToys(host: HTMLElement, openStrings: () => void) {
       button.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'
       if (!stage) button.querySelector('img')!.style.transform = 'perspective(500px) rotateY('+yaw+'rad) rotateZ('+roll+'rad)'
       if (drag || part.dx || part.dy || spin) moving = true
-      return {x:part.x + x + leftInset, y:part.y + y + topInset, size, yaw,pitch,roll}
+      return {x:part.x + x + leftInset, y:part.y + y + topInset, size:button.inert?0:size, yaw,pitch,roll}
     })
     stage?.draw(positions)
     if (moving || (!reduced.matches && stage)) schedule()

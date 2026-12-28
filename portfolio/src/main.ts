@@ -1,5 +1,6 @@
 import './site'
 import { setupPassport } from './passport'
+import { welcomeBack } from './welcome'
 import { setupBedtime } from './bedtime'
 import { setupStrings } from './strings'
 import { setupThrow } from './throw'
@@ -15,7 +16,7 @@ views.forEach(button => button.addEventListener('click', () => {
 }))
 
 const celebrate = startStory()
-setupPassport()
+const visitor = setupPassport()
 setupBedtime()
 const openStrings = setupStrings()
 setupThrow()
@@ -92,3 +93,4 @@ form.addEventListener('submit', async (event) => {
 })
 wireToys(document.querySelector('.scene')!, openStrings)
 animatePortrait(document.querySelector('.portrait')!)
+if (visitor.returning) welcomeBack(visitor.complete)

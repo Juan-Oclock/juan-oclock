@@ -177,6 +177,7 @@ export function createStage(host: HTMLElement, models: string[]) {
     draw(positions: {x:number; y:number; size:number; yaw:number; pitch:number; roll:number}[]) {
       renderer.clear()
       for (const [i,p] of positions.entries()) {
+        if (!p.size) continue
         const {group,pose} = toys[i]
         group.rotation.set(pose[0]+p.pitch,pose[1]+p.yaw,pose[2]+p.roll,'YXZ')
         scene.add(group)
