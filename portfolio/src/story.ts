@@ -9,6 +9,7 @@ const svg=<T extends SVGElement=SVGElement>(selector:string)=>document.querySele
 export function startStory(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const video=el<HTMLVideoElement>('.clip video')
+  const afterHours=el<HTMLDialogElement>('.bedtime')
   const play=el<HTMLButtonElement>('.clip')
   const photos=el('.photos'), actor=el('.traveller'), hero=el('.portrait')
   const canvas=el<HTMLCanvasElement>('.traveller canvas')
@@ -310,7 +311,7 @@ export function startStory(){
   }
   function tick(now:number){
     raf=0
-    if(document.hidden||!enabled()) return
+    if(document.hidden||afterHours.open||!enabled()) return
     // Time spent idle at the top should not skip the first frames of the close.
     const dt=Math.min(t===0?1/60:.06,(now-prev)/1000)
     prev=now
@@ -425,9 +426,14 @@ export function startStory(){
   reduced.addEventListener('change',enable)
   window.addEventListener('scroll',schedule,{passive:true})
   window.addEventListener('resize',resize)
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) { if(playing) video.pause() }
+  function visibility(){
+    if(document.hidden||afterHours.open) { if(playing) video.pause() }
     else { if(playing){playing=false;startMovie()} schedule() }
+  }
+  document.addEventListener('visibilitychange',visibility)
+  document.addEventListener('bedtimechange',()=>{
+    if(afterHours.open) cancelTour()
+    visibility()
   })
   new ResizeObserver(resize).observe(el('main'))
   el('.views').addEventListener('click',resize)

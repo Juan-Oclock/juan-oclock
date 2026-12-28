@@ -22,7 +22,7 @@ const layout = {
     order: 'pre',
     handler(html, ctx) {
       const detail = ctx.path.startsWith('/projects/')
-      return html.replace(/<!-- (header|footer|device) -->/g, (_, part) => {
+      return html.replace(/<!-- (header|footer|device|bedtime) -->/g, (_, part) => {
         const markup = readFileSync(new URL('./src/layout/' + part + '.html', import.meta.url), 'utf8')
         if (!detail || part !== 'header') return markup
         return markup.replace(' aria-current="location"', '')

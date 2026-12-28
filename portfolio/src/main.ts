@@ -1,4 +1,5 @@
 import './site'
+import { setupBedtime } from './bedtime'
 import { startStory } from './story'
 import { animatePortrait } from './portrait'
 import { wireToys } from './interactions'
@@ -11,6 +12,7 @@ views.forEach(button => button.addEventListener('click', () => {
 }))
 
 const celebrate = startStory()
+setupBedtime()
 
 const form = document.querySelector<HTMLFormElement>('.contact-form')!
 const feedback = form.querySelector('.form-status')!

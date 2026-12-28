@@ -6,6 +6,7 @@ const tau = 2 * Math.PI
 
 export function wireToys(host: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const room = document.querySelector<HTMLDialogElement>('.bedtime')
   const parts = [...host.querySelectorAll<HTMLButtonElement>('.toy')].map(button => ({
     button, model:button.dataset.model!, hover:false,
     x:0, y:0, dx:0, dy:0, vx:0, vy:0, size:0, turn:0, tilt:0,
@@ -33,7 +34,7 @@ export function wireToys(host: HTMLElement) {
   }
   function tick(now:number) {
     frame = 0
-    if (!visible || document.hidden) return
+    if (!visible || document.hidden || room?.open) return
     // Idle floating needs fewer frames than a drag or spin.
     if (!reduced.matches && now - lastInput > 1200 && now - previous < 32) {
       schedule()
@@ -122,7 +123,7 @@ export function wireToys(host: HTMLElement) {
     button.addEventListener('click', e => { if (!e.detail) spin() })
   }
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !visible || reduced.matches) return
+    if (event.pointerType !== 'mouse' || !visible || reduced.matches || room?.open) return
     lastInput = performance.now()
     mouseX = event.clientX/innerWidth * 2 - 1
     mouseY = event.clientY/innerHeight * 2 - 1
@@ -134,10 +135,10 @@ export function wireToys(host: HTMLElement) {
     stage = null
   }
   async function enable3D() {
-    if (stage || reduced.matches) return
+    if (stage || reduced.matches || room?.open) return
     try {
       const {createStage} = await import('./models')
-      if (reduced.matches || stage || !visible) return
+      if (reduced.matches || stage || !visible || room?.open) return
       stage = createStage(host,parts.map(p => p.model))
       if (!stage) return
       stage.canvas.addEventListener('webglcontextlost',showStatic,{once:true})
@@ -145,10 +146,14 @@ export function wireToys(host: HTMLElement) {
       parts.forEach(({button}) => button.classList.add('live'))
     } catch { showStatic() }
   }
+  function resume() {
+    if (visible && !room?.open) { void enable3D(); schedule() }
+  }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
-    if (visible) { void enable3D(); schedule() }
+    resume()
   }).observe(host)
+  document.addEventListener('bedtimechange',resume)
   new ResizeObserver(resize).observe(host)
   document.addEventListener('visibilitychange',schedule)
   reduced.addEventListener('change',() => {

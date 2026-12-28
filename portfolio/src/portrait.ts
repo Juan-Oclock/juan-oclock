@@ -55,7 +55,7 @@ const sockets = [
   { x:666, y:324, angle:-.285, w:36, h:32, iris:24, tilt:-.09, light:'#efa56b', shade:'#bc6537' },
 ]
 
-function drawEye(c: Ctx, eye: typeof sockets[number], gazeX: number, gazeY: number, closed: number, scale = 1) {
+export function drawEye(c: Ctx, eye: typeof sockets[number], gazeX: number, gazeY: number, closed: number, scale = 1) {
   const { x, y, angle, w, h, iris, tilt } = eye
   c.save()
   c.translate(x,y)
@@ -197,7 +197,7 @@ export function animatePortrait(parent: HTMLElement) {
   }
 
   function sync() {
-    if (motion.matches || document.hidden || !visible || !picture.naturalWidth) {
+    if (motion.matches || document.hidden || !visible || !picture.naturalWidth || document.querySelector('.bedtime[open]')) {
       cancelAnimationFrame(frame)
       frame = 0
       eyes?.remove()
@@ -234,5 +234,6 @@ export function animatePortrait(parent: HTMLElement) {
   window.addEventListener('blur',reset)
   picture.addEventListener('load',sync)
   document.addEventListener('visibilitychange',sync)
+  document.addEventListener('bedtimechange',sync)
   motion.addEventListener('change',sync)
 }

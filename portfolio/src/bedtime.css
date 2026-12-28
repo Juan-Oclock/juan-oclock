@@ -1,0 +1,245 @@
+/* The door to Juan's studio is in the About section. */
+.bed-invite {
+  display: inline-flex; align-items: center; gap: 14px; text-align: left;
+  margin-top: clamp(20px,2vw,32px); font-weight: 780; font-size: clamp(18px,1.48vw,22px);
+  letter-spacing: -.038em; line-height: 1.15; border-radius: 10px;
+}
+.bed-invite small { display: block; font-size: 1.03em; margin-top: .2em; letter-spacing: 0; color: var(--body); transform: rotate(-3deg) }
+.bed-dial { width: 2.72em; touch-action: none; cursor: grab; transition: scale .2s }
+.bed-dial .juan-clock { width: 100%; height: auto }
+.bed-dial:active { cursor: grabbing }
+.bed-invite:hover .bed-dial { scale: 1.09 }
+.bed-invite:hover small { color: var(--ink) }
+.bed-invite .juan-clock *, .bed-header .juan-clock * { animation: none !important }
+.bed-invite .juan-clock .hour { transform: rotate(var(--angle,-30deg)) translate(0,1.1px) scale(.86,1.1) }
+.bed-invite.winding .juan-clock .hour { transition: transform .34s ease-out }
+.bed-invite.winding .juan-clock .minute { transform: rotate(720deg) translate(0,1.4px) scale(.64,1.4); transition: transform .45s ease-in-out }
+.bed-invite.winding .chime, .bed-header .juan-clock .chime { opacity: 1 }
+.bed-wall { position: absolute; width: 11%; min-width: 36px; aspect-ratio: 1; top: 10%; left: 92.9%; translate: -50% -50%; border-radius: 50% }
+.bed-wall:hover { outline: 2px solid var(--orange) }
+
+html:has(.bedtime[open]) { overflow: hidden }
+.bedtime {
+  --cream: #fff5df; --tangerine: #ff701c;
+  background: #201117; color: var(--cream); width: 100%; height: 100dvh;
+  max-width: none; max-height: none; padding: 0; margin: 0; border: 0;
+  overscroll-behavior: contain; overflow: auto; isolation: isolate;
+}
+.bedtime::backdrop { background: #120e15 }
+.bedtime :focus-visible { outline-color: var(--cream); outline-offset: 3px }
+.bedtime [hidden] { display: none }
+.bed-stage {
+  --unit: min(1vw,1.52dvh);
+  --inset: max(4.18vw,100vw - 171dvh);
+  --photo: url('/images/bedtime/room.webp');
+  position: relative; isolation: isolate; width: 100%; height: 100%; min-height: 350px;
+  overflow: clip; background: #201117; color: inherit; font-optical-sizing: none;
+}
+.bed-header {
+  position: absolute; inset: max(2.95dvh,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) auto var(--inset);
+  z-index: 4; display: flex; align-items: center; justify-content: space-between;
+  text-shadow: 0 1px 8px #1c0d13b0;
+}
+.bed-header .brand { font-size: clamp(20px,2.17vw,3.25dvh); gap: .38em }
+.bed-exit { display: flex; align-items: center; gap: .75em; min-height: 44px; font-weight: 620; font-size: clamp(16px,1.58vw,2.5dvh); letter-spacing: -.028em }
+.bed-exit img { width: 1.72em; height: 1.72em; transition: rotate .45s }
+.bed-exit:hover img { rotate: 90deg }
+.bed-copy {
+  position: absolute; z-index: 3; left: var(--inset); top: 15%;
+  width: max(31vw,100% - var(--inset) - 100dvh); pointer-events: none;
+  color: var(--cream); text-shadow: 0 1px 7px #160e1580;
+}
+.bed-copy :is(button,a) { pointer-events: auto }
+.bed-copy .handwriting { display: block; font-size: calc(var(--unit)*4.3); width: fit-content; font-weight: 650; color: var(--tangerine); transform: rotate(-6deg) }
+.bed-copy h2 {
+  font-size: min(7.38vw,11.65dvh); line-height: .91; font-weight: 805; letter-spacing: -.045em;
+  margin: .1em 0 0 -.035em; white-space: nowrap;
+}
+.bedtime .bed-copy h2:focus { outline: none }
+.bed-title h2 { letter-spacing: -.052em; word-spacing: -.075em }
+.bed-title h2 span { color: #ff6516 }
+.bed-copy p { font-size: max(16px,calc(var(--unit)*2.07)); line-height: 1.17; font-weight: 500; letter-spacing: -.006em; margin-top: .78em }
+.bed-title .bed-prompt {
+  position: relative; color: var(--cream); transform: rotate(-8deg);
+  font-size: max(18px,calc(var(--unit)*2.45)); margin-top: 1.87em; white-space: nowrap; font-weight: 590;
+}
+.bed-prompt img { position: absolute; top: 1.13em; left: 27%; width: 2em; rotate: 13deg }
+.bed-note { max-width: calc(var(--unit)*30); width: 100% }
+.bed-note .handwriting { font-size: max(25px,calc(var(--unit)*3)) }
+.bed-note h2 { white-space: normal; font-size: calc(var(--unit)*4.55); margin-top: .3em; letter-spacing: -.04em; line-height: .99; text-wrap: balance }
+.bed-note p { font-size: max(16px,calc(var(--unit)*1.52)); line-height: 1.36; text-wrap: pretty }
+.bed-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .28em 1.35em; margin-top: 1.4em; font-size: max(15px,calc(var(--unit)*1.16)); font-weight: 650 }
+.bed-actions .pill { color: #231312; background: var(--cream); height: 3.05em; padding-inline: 1.18em; font-size: inherit; gap: .6em; text-shadow: none }
+.bed-actions button { min-height: 42px; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--tangerine) }
+
+/* All coordinates, including the eye rig, refer to this uncropped artboard.
+   Only the empty wall extends on unusually wide or tall displays. */
+.bed-set {
+  position: absolute; right: 0; bottom: clamp(-4dvh,50dvh - 35.575vw,0px);
+  width: calc(100 * var(--unit)); aspect-ratio: 1487/1058;
+  pointer-events: none; container-type: inline-size;
+}
+.bed-photo, .bed-art, .bed-art picture { display: block; width: 100%; height: 100%; user-select: none }
+.bed-art { position: absolute; inset: 0; transition: filter .45s }
+/* On rotation, show the illustration's original eyes until its new rig loads. */
+.bed-art canvas { display: none }
+@media (aspect-ratio > 6/5) { .bed-art canvas[data-scene="room"] { display: block } }
+@media (3/5 < aspect-ratio <= 6/5) { .bed-art canvas[data-scene="tablet"] { display: block } }
+@media (aspect-ratio <= 3/5) { .bed-art canvas[data-scene="portrait"] { display: block } }
+.bed-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--photo) center / 100% 100% no-repeat; transition: filter .45s }
+@media (min-aspect-ratio: 152/100) {
+  .bed-stage::before { background-position: left center; background-size: max(100%,640vw - 855dvh) 108dvh }
+  .bed-art { mask-image: linear-gradient(to right,transparent,black 10%) }
+}
+@media (max-aspect-ratio: 141/100) { .bed-art { mask-image: linear-gradient(transparent,black 8%) } }
+.bedtime.dim .bed-art, .bedtime.dim .bed-stage::before { filter: brightness(.44) saturate(.66) }
+.bed-spot { position: absolute; pointer-events: auto; border-radius: 28%; display: block; color: var(--cream); text-shadow: 0 2px 5px #210d06e6 }
+.bed-spot .handwriting {
+  position: absolute; white-space: nowrap; font-size: max(20px,2.68cqw);
+  font-weight: 620; transform: rotate(-12deg); transition: scale .25s;
+}
+.bed-spot .handwriting img { position: absolute; width: 1.75em; filter: drop-shadow(0 2px 3px #230c066e) }
+.bed-ring { width: max(24px,2.4cqw); height: auto; position: absolute; translate: -50% -50%; filter: drop-shadow(0 2px 4px #2a090660); transition: scale .25s }
+.bed-spot:is(:focus-visible,:hover,[aria-expanded=true]) :is(.handwriting,.bed-ring) { scale: 1.13 }
+.bed-spot[aria-expanded=true] .handwriting { text-decoration: underline; text-underline-offset: .13em }
+.fruit-spot { left: 33.2%; top: 67.8%; width: 18.5%; height: 15.4% }
+.fruit-spot .handwriting { right: 98%; top: 42% }
+.fruit-spot .handwriting img { top: .65em; right: -1.13em; rotate: -5deg }
+.fruit-spot .bed-ring { left: 38%; top: 52% }
+.shoe-spot { left: 75.5%; top: 77.6%; width: 18.4%; height: 15% }
+.shoe-spot .handwriting { right: -17%; bottom: 114%; transform: rotate(-7deg) }
+.shoe-spot .handwriting img { top: .98em; left: -.74em; transform: scaleX(-1) rotate(-12deg) }
+.shoe-spot .bed-ring { left: 69%; top: 37% }
+.flip-spot { left: 18%; top: 59.5%; width: 12.8%; height: 11.5% }
+.mug-spot { left: 31.5%; top: 55.3%; width: 7.5%; height: 10% }
+.paper-spot { left: 41%; top: 35.9%; width: 10%; height: 12.5%; rotate: -6deg }
+.lamp-spot { left: 45%; top: 19.3%; width: 10%; height: 13.5%; rotate: -16deg }
+
+/* Taller windows have extra space above the desk for the copy. */
+@media (max-aspect-ratio: 6/5) {
+  .bed-stage { --unit: 1vw; --inset: 5.2vw; --photo: url('/images/bedtime/tablet.webp') }
+  .bed-header .brand { font-size: clamp(20px,3vw,30px) }
+  .bed-header { right: var(--inset); top: max(2.6dvh,env(safe-area-inset-top)) }
+  .bed-set { width: max(100vw,69dvh); aspect-ratio: 1122/1402; right: 50%; translate: 50% 0; bottom: -3.4dvh }
+  .bed-copy { top: 12%; width: 55vw }
+  .bed-title h2 { font-size: min(10vw,9.8dvh) }
+  .bed-copy .handwriting { font-size: min(6.3vw,6.4dvh) }
+  .bed-title p { font-size: min(3.15vw,3dvh); margin-top: .77em }
+  .bed-title .bed-prompt { margin-top: 1.5em; max-width: 100%; font-size: min(3.4vw,3.3dvh) }
+  .bed-note { max-width: 100% }
+  .bed-note h2 { font-size: min(7.6vw,7.1dvh); white-space: nowrap }
+  .bed-note p { font-size: clamp(16px,2.55vw,2.45dvh) }
+  .bed-actions { font-size: clamp(15px,2vw,2dvh) }
+  .bed-spot .handwriting { font-size: max(23px,3.5cqw) }
+  .fruit-spot { top: 80%; height: 9.5% }
+  .shoe-spot { top: 86%; height: 9% }
+  .shoe-spot .handwriting { right: 4%; bottom: 125% }
+  .flip-spot { top: 75.4%; height: 6.4% }
+  .mug-spot { top: 73.2%; height: 5.8% }
+  .paper-spot { top: 62%; height: 7.3% }
+  .lamp-spot { top: 52%; height: 8.7% }
+}
+@media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 6/5) {
+  .bed-copy { top: 13.5%; width: 32vw }
+  .bed-title h2 { font-size: 7.2vw }
+  .bed-copy .handwriting { font-size: 4.8vw }
+  .bed-title p, .bed-note p { font-size: max(16px,2.1vw) }
+  .bed-title .bed-prompt { font-size: 2.8vw; margin-top: 1.7em }
+  .bed-note h2 { font-size: 5vw }
+  .bed-actions { font-size: max(15px,1.7vw) }
+}
+@media (max-aspect-ratio: 3/5) {
+  .bed-stage { --photo: url('/images/bedtime/portrait.webp'); min-height: 610px }
+  .bed-set { width: max(48dvh,100vw); right: 50%; bottom: min(-1dvh,45dvh - 94vw); aspect-ratio: 863/1823 }
+  .bed-header .brand { font-size: clamp(16px,4.65vw,22px); gap: .4em }
+  .bed-exit { font-size: clamp(13px,3.48vw,18px); gap: .42em }
+  .bed-exit img { width: 1.47em; height: 1.47em }
+  .bed-header { top: max(1.65dvh,env(safe-area-inset-top)) }
+  .bed-copy {
+    top: max(8.7dvh,calc(env(safe-area-inset-top) + 53px)); width: 92%;
+    text-align: center; left: 4%;
+  }
+  .bed-copy .handwriting { margin-inline: auto; font-size: min(9vw,4.45dvh) }
+  .bed-title h2 { font-size: min(15.75vw,7.12dvh); margin-top: .06em; line-height: .94 }
+  .bed-title p { font-size: min(5.1vw,2.45dvh); margin-top: .8em }
+  .bed-title .bed-prompt { font-size: min(5.6vw,2.65dvh); transform: rotate(-5deg); margin-top: 1em }
+  .bed-prompt img { display: none }
+  .bed-note { margin: 0 auto; width: 93%; max-width: 44dvh }
+  .bed-note .handwriting { font-size: min(7.2vw,3.45dvh) }
+  .bed-note h2 { font-size: min(10vw,4.8dvh) }
+  .bed-note p { font-size: max(14px,min(4.1vw,2dvh)); line-height: 1.32; margin-top: .8em; text-wrap: balance }
+  .bed-actions { justify-content: center; margin-top: .9em; font-size: clamp(13px,3.6vw,17px); gap: 1em }
+  .bed-spot .handwriting { font-size: max(20px,5.65cqw) }
+  .fruit-spot { left: 16%; top: 76.5%; width: 30%; height: 8.5% }
+  .fruit-spot .handwriting { top: 130%; left: -16%; right: auto; transform: rotate(-8deg) }
+  .fruit-spot .handwriting img { top: -1.36em; right: .18em; transform: rotate(-98deg) }
+  .fruit-spot .bed-ring { left: 35%; top: 51% }
+  .shoe-spot { left: 64%; top: 81%; width: 31%; height: 9.3% }
+  .shoe-spot .handwriting { right: 18%; bottom: 132% }
+  .shoe-spot .bed-ring { left: 68%; top: 43% }
+  .flip-spot { top: 71%; left: 4%; width: 20%; height: 5.8% }
+  .mug-spot { top: 65%; left: 3%; width: 13%; height: 6% }
+  .paper-spot { top: 55%; left: 18%; width: 15%; height: 7% }
+  .lamp-spot { top: 46.8%; left: 22%; width: 18%; height: 7.5% }
+}
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 3/5) {
+  .bed-title h2 { font-size: 6.7dvh }
+  .bed-title p { margin-top: .55em }
+  .bed-title .bed-prompt { margin-top: .6em }
+  .fruit-spot .handwriting { top: 120% }
+}
+@media (max-width: 740px) and (aspect-ratio > 3/5) and (max-aspect-ratio: 6/5) {
+  .bed-copy { width: 90%; top: max(10.5%,65px) }
+  .bed-title h2 { font-size: min(11.5vw,8dvh) }
+  .bed-copy .handwriting { font-size: min(7.8vw,5.4dvh) }
+  .bed-title p { font-size: min(4.35vw,2.7dvh) }
+  .bed-title .bed-prompt { font-size: min(5.2vw,3dvh) }
+  .bed-note { width: min(88vw,54dvh) }
+  .bed-note p { font-size: max(14px,2.05dvh) }
+  .bed-actions { margin-top: .75em; font-size: 14px }
+  .bed-stage { min-height: 540px }
+  .shoe-spot .handwriting { bottom: 146% }
+  .shoe-spot .handwriting img { width: 1.48em }
+}
+@media (aspect-ratio > 6/5) and (max-height: 585px) {
+  .bed-stage { --inset: 4.25vw }
+  .bed-header { top: max(1.2dvh,env(safe-area-inset-top)) }
+  .bed-copy { top: 15%; width: 34% }
+  .bed-copy p { font-size: max(14px,3.4dvh) }
+  .bed-title .bed-prompt { margin-top: .86em }
+  .bed-title .bed-prompt img { display: none }
+  .bed-note { max-width: 100% }
+  .bed-note h2 { margin-top: .16em; font-size: max(24px,6.2dvh) }
+  .bed-note p { margin-top: .6em; line-height: 1.26 }
+  .bed-actions { margin-top: .7em; font-size: 13px; gap: 0 1em }
+  .bed-spot .handwriting { font-size: max(17px,2.7cqw) }
+  .bed-exit, .bed-header .brand { min-height: 30px; font-size: 16px }
+}
+/* Keep both actions on the unlit wall in short windows. */
+@media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 19/10) and (max-width: 1000px) {
+  .bed-note { position: relative; width: 29vw; max-width: none }
+  .bed-note .handwriting { font-size: clamp(19px,3vw,28px) }
+  .bed-note h2 { white-space: normal; font-size: clamp(23px,4vw,40px) }
+  .bed-note p { font-size: clamp(14px,1.9vw,18px) }
+  .bed-actions { margin-top: .65em; font-size: clamp(13px,1.55vw,15px) }
+  .bed-actions a:not([hidden]) + button {
+    position: absolute; right: 0; top: 0; translate: 0 -20%; min-height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bedtime[open] { animation: bed-enter .52s cubic-bezier(.2,.76,.24,1) both }
+  .bedtime[open] .bed-stage { animation: bed-light 1.05s both }
+  .bedtime[open] .bed-title, .bed-note:not([hidden]) { animation: bed-reveal .43s ease-out both }
+  .bedtime[open] .bed-ring { animation: bed-beat 3s ease-in-out infinite }
+  .bedtime[open] .shoe-spot .bed-ring { animation-delay: .56s }
+  .bed-spot:hover .handwriting img { animation: bed-nod .75s ease-in-out alternate infinite }
+}
+@keyframes bed-enter { from { opacity: 0; transform: scale(.97) } }
+@keyframes bed-light { 0%,16% { filter: brightness(.2) saturate(.45) } 43% { filter: brightness(1.13) } 100% { filter: none } }
+@keyframes bed-reveal { from { opacity: 0; transform: translateY(11px) } }
+@keyframes bed-beat { 0%,40%,100% { transform: scale(1) } 20% { transform: scale(1.23) } }
+@keyframes bed-nod { to { translate: 3px 4px } }
+@media (prefers-reduced-motion: reduce) {
+  .bedtime *, .bed-invite * { animation: none !important; transition: none !important }
+}

@@ -1,0 +1,52 @@
+    <dialog class="bedtime" aria-label="Built after bedtime">
+      <div class="bed-stage">
+        <div class="bed-header">
+          <a href="#top" class="brand" aria-label="Juan Oclock, home">Juan Oclock</a>
+          <button class="bed-exit" type="button">
+            <img src="/images/bedtime/sun.svg" alt="" />Back to daylight
+          </button>
+        </div>
+        <div class="bed-copy">
+          <div class="bed-title">
+            <span class="handwriting">Shhh…</span>
+            <h2 autofocus tabindex="-1">Built after<br /> bedtime<span>.</span></h2>
+            <p>My daughter’s asleep.<br />The bugs are wide awake.</p>
+            <div class="handwriting bed-prompt">Pick something on the desk
+              <img src="/images/bedtime/arrow.svg" alt="" />
+            </div>
+          </div>
+          <section class="bed-note" hidden aria-labelledby="bed-note-title">
+            <div aria-live="polite" aria-atomic="true">
+              <span class="handwriting"></span>
+              <h2 id="bed-note-title" tabindex="-1"></h2>
+              <p></p>
+            </div>
+            <div class="bed-actions">
+              <a class="pill"><span></span></a>
+              <button type="button">Back to desk</button>
+            </div>
+          </section>
+        </div>
+        <div class="bed-set">
+          <div class="bed-art">
+            <picture>
+              <source media="(max-aspect-ratio: 3/5)" data-src="/images/bedtime/portrait.webp" />
+              <source media="(max-aspect-ratio: 6/5)" data-src="/images/bedtime/tablet.webp" />
+              <img class="bed-photo" alt="Juan at his laptop, finger to his lips, beside a warm desk lamp and a drawing of him with his daughter." draggable="false" />
+            </picture>
+          </div>
+          <button type="button" class="bed-spot fruit-spot" data-note="caloriecue" aria-expanded="false">
+            <span class="handwriting">CalorieCue<img src="/images/bedtime/arrow.svg" alt="" /></span>
+            <img class="bed-ring" src="/images/bedtime/ring.svg" alt="" />
+          </button>
+          <button type="button" class="bed-spot shoe-spot" data-note="taqvo" aria-expanded="false">
+            <span class="handwriting">Taqvo<img src="/images/bedtime/arrow.svg" alt="" /></span>
+            <img class="bed-ring" src="/images/bedtime/ring.svg" alt="" />
+          </button>
+          <button type="button" class="bed-spot flip-spot" data-note="clock" aria-label="Why one o’clock?" aria-expanded="false"></button>
+          <button type="button" class="bed-spot mug-spot" data-note="coffee" aria-label="Check on Juan’s coffee" aria-expanded="false"></button>
+          <button type="button" class="bed-spot paper-spot" data-note="drawing" aria-label="Look at the drawing" aria-expanded="false"></button>
+          <button type="button" class="bed-spot lamp-spot" aria-label="Desk lamp" aria-pressed="true"></button>
+        </div>
+      </div>
+    </dialog>
