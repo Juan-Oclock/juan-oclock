@@ -36,7 +36,7 @@
             Hey, I’m Juan!
             <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18Q7 10 7 3M15 22Q21 13 26 10M20 31Q28 28 33 28"/></svg>
           </div>
-          <h1 id="headline">Software<br />Developer<span>.</span></h1>
+          <h1 id="headline" aria-label="Software Developer">Software<br />Developer<button class="throw-invite" aria-label="Play Juan more throw" aria-haspopup="dialog" title="Juan more throw">.</button></h1>
           <p>I build apps for iOS and the web.<br />His only job is to <span class="ink-mark sit-still">sit still.</span></p>
           <div class="hero-links">
             <a class="pill projects-link" href="#projects">See my work<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
@@ -63,13 +63,13 @@
             </button>
           </div>
           <div class="toy-slot key">
-            <button type="button" class="toy" aria-label="Spin the command key" data-model="key">
+            <button type="button" class="toy" aria-label="Open Pull the strings from the Command key" aria-haspopup="dialog" data-model="key">
               <img src="/images/key.webp" alt="" draggable="false" />
             </button>
-            <div class="hint handwriting" aria-hidden="true">
-              <svg viewBox="0 0 62 80"><path d="M18 76C49 62 53 27 22 7m1 18C21 17 21 13 20 5Q32 7 39 9"/></svg>
-              drag me
-            </div>
+            <button type="button" class="hint handwriting strings-invite" aria-haspopup="dialog">
+              <svg aria-hidden="true" viewBox="0 0 62 80"><path d="M18 76C49 62 53 27 22 7m1 18C21 17 21 13 20 5Q32 7 39 9"/></svg>
+              Pull the strings
+            </button>
           </div>
           <div class="toy-slot coffee">
             <svg class="steam" viewBox="0 0 40 36" aria-hidden="true"><path d="M12 33C1 20 23 19 13 4M26 30C19 21 35 18 29 9"/></svg>
@@ -206,6 +206,8 @@
     </main>
     <!-- footer -->
     <!-- bedtime -->
+    <!-- strings -->
+    <!-- throw -->
     <div class="traveller" hidden aria-hidden="true">
       <div class="footprint"></div>
       <canvas></canvas>

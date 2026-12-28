@@ -1,5 +1,8 @@
 import './site'
+import { setupPassport } from './passport'
 import { setupBedtime } from './bedtime'
+import { setupStrings } from './strings'
+import { setupThrow } from './throw'
 import { startStory } from './story'
 import { animatePortrait } from './portrait'
 import { wireToys } from './interactions'
@@ -12,7 +15,10 @@ views.forEach(button => button.addEventListener('click', () => {
 }))
 
 const celebrate = startStory()
+setupPassport()
 setupBedtime()
+const openStrings = setupStrings()
+setupThrow()
 
 const form = document.querySelector<HTMLFormElement>('.contact-form')!
 const feedback = form.querySelector('.form-status')!
@@ -84,5 +90,5 @@ form.addEventListener('submit', async (event) => {
     label.textContent = 'Send message'
   }
 })
-wireToys(document.querySelector('.scene')!)
+wireToys(document.querySelector('.scene')!, openStrings)
 animatePortrait(document.querySelector('.portrait')!)

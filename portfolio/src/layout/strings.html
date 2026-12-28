@@ -1,0 +1,47 @@
+    <dialog class="strings" aria-labelledby="strings-title">
+      <div class="strings-board">
+        <div class="strings-header">
+          <a class="brand" href="#top" aria-label="Juan Oclock, home">Juan Oclock</a>
+          <button type="button" class="strings-exit pill">Back to site<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+        </div>
+        <div class="strings-intro">
+          <button type="button" class="strings-key" aria-label="Replay jump" title="Replay jump">
+            <img src="/images/key.webp" alt="" draggable="false" />
+          </button>
+          <h2 id="strings-title" autofocus tabindex="-1">Pull the<br />strings<span>.</span></h2>
+          <p>I gave him knees.<br />He’s been trouble ever since.</p>
+          <button type="button" role="switch" aria-checked="true" class="rig-switch">Show rig</button>
+        </div>
+        <div class="jump-stage">
+          <canvas class="jump-canvas" role="img" aria-label="Juan’s jump in his orange headphones. Use Show rig to compare the wireframe with the full-color animation."></canvas>
+          <span class="jump-loading handwriting" role="status">Lacing up…</span>
+          <div class="rig-only">
+            <span class="callout gaze handwriting" aria-hidden="true">Eye tracking</span>
+            <span class="callout knee handwriting" aria-hidden="true">Knee bend</span>
+            <button type="button" class="rig-pin wrist" aria-label="Move wrist" title="Drag the wrist or use the arrow keys"></button>
+            <button type="button" class="rig-pin joint" aria-label="Bend knee" title="Drag the knee or use the arrow keys"></button>
+            <div class="split">
+              <input type="range" min="0" max="100" value="50" aria-label="Color and wireframe split" />
+              <span class="split-knob" aria-hidden="true"><img src="/images/strings/left.svg" alt="" /><img src="/images/strings/right.svg" alt="" /></span>
+            </div>
+          </div>
+        </div>
+        <div class="jump-editor">
+          <div class="jump-poses" role="group" aria-label="Jump poses">
+            <button type="button" data-phase="18" aria-label="Crouch"></button>
+            <button type="button" data-phase="38" aria-label="Take off"></button>
+            <button type="button" data-phase="56" aria-label="Midair"></button>
+            <button type="button" data-phase="92" aria-label="Land"></button>
+          </div>
+          <div class="jump-caption handwriting">Scrub the jump</div>
+          <div class="jump-controls">
+            <button class="jump-play" type="button" aria-label="Play jump"></button>
+            <div class="jump-track">
+              <progress aria-hidden="true" max="1000" value="560"></progress>
+              <div class="stops" aria-hidden="true"></div>
+              <input type="range" min="0" max="1000" value="560" aria-label="Scrub the jump" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>

@@ -130,7 +130,7 @@ export function setupBedtime() {
       dial.style.removeProperty('--angle')
       invite.classList.remove('winding')
     }
-    document.dispatchEvent(new Event('bedtimechange'))
+    document.dispatchEvent(new Event('studiochange'))
   }
   function leave() {
     if (history.state?.fromDesk) history.back()

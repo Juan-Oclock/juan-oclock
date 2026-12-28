@@ -40,3 +40,11 @@ Production deploys from `main` in `Juan-Oclock/juan-oclock` to the existing Verc
 ## Contact
 
 The contact form uses the existing server-only Resend route at `/api/contact`. It validates submissions, preserves the draft on failure and limits repeated submissions. See [contact email setup](docs/contact-email-setup.md) for environment configuration. The public pages do not include a recipient address.
+
+## Interactive rooms
+
+- Open /#strings to pose Juan. /#passport collects five stamps in browser storage. Card names and PNG rendering stay client-side.
+- Open /#throw and scan the QR code with a second device. The /play page loads without the portfolio. Each QR invitation is scoped to the current game. Tap the ball for a perfect throw, or drag up while holding to aim. One-screen play remains available without a connection.
+- The Next.js POST endpoint /api/throw uses the Vercel regional runtime cache. Keep the function in one region so both devices share the same short-lived state. Local Next.js uses the SDK's in-process cache. The Vite preview needs Next.js on port 3000 for pairing.
+- Closing a room releases the lease. Idle clients stop listening after five minutes. Leases expire in 32 seconds and event batches expire in 10 seconds. Select Retry pairing for a fresh invitation.
+- Use Node 22.12 or newer. Run npm test for isolated tests or set THROW_TEST_ORIGIN to the full origin without a trailing slash and run node --test tests/throw-relay.test.mjs for a disposable two-client round trip.

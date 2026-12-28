@@ -1,0 +1,72 @@
+<dialog class="passport" aria-label="Juan Oclock Passport">
+  <div class="pp-desk">
+    <header class="pp-header">
+      <a class="brand" href="#top">Juan Oclock</a>
+      <button class="pp-close pill">Back to site<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+    </header>
+    <svg class="pp-flight" viewBox="0 0 1400 700" fill="none" aria-hidden="true">
+      <path d="M-80 563C126 665 218 417 106 451S160 668 337 383L1080 351C1311 370 1323 198 1246 212S1268 345 1326 130" stroke="#426288" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 10"/>
+      <g transform="translate(1282 92) rotate(-24) scale(1.45)"><path fill="#fff" d="M0 0L64 -4L39 44L24 28L13 36L15 14Z"/><path fill="#708caa" d="M13 36L15 14L64 -4L24 28Z"/><path fill="#bfd4e6" d="M15 14L64 -4L20 24L13 36Z"/></g>
+    </svg>
+    <section class="pp-content pp-index">
+      <div class="pp-book">
+        <div class="pp-id">
+          <div class="pp-series"><span>Juan Oclock</span> <span class="pp-number"></span></div>
+          <h2 class="pp-title" tabindex="-1" autofocus>Passport</h2>
+          <div class="pp-portrait">
+            <div class="pp-sky"></div>
+            <img src="/images/juan-3d.webp" width="1254" height="1254" alt="Juan wearing orange headphones and working on his laptop" />
+            <svg viewBox="0 0 130 100" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="49" cy="50" r="44"/><circle cx="49" cy="50" r="38" stroke-width="1.1"/>
+                <path d="M40 28H58M40 72H58M84 42q12-6 22 0t22 0M84 50q12-6 22 0t22 0M84 58q12-6 22 0t22 0"/>
+              </g>
+              <text x="49" y="57" text-anchor="middle" fill="currentColor" font-size="22" font-weight="900">01:00</text>
+            </svg>
+          </div>
+          <div class="pp-signature handwriting">Juan Oclock</div>
+          <div class="pp-issued">Valid for unlimited detours</div>
+        </div>
+        <div class="pp-ledger">
+          <div class="pp-count"><h3>Your stamps</h3><strong></strong></div>
+          <div class="pp-list"></div>
+          <p class="pp-hint handwriting"></p>
+        </div>
+      </div>
+      <div class="pp-rewards" hidden>
+        <button class="pill pp-play"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3L21 12L5 21Z"/></svg>Watch finale</button>
+        <button class="pill pp-make">Make my card</button>
+      </div>
+      <p class="pp-storage"></p>
+    </section>
+    <section class="pp-content pp-finale" hidden>
+      <div class="pp-stage">
+        <div class="pp-theater">
+          <canvas width="1200" height="1200" aria-label="Juan steps through the paper and knocks on the glass." role="img"></canvas>
+          <div class="pp-sign handwriting" aria-live="polite" hidden>
+            <div>You’ve spent more time exploring my website than most recruiters spend reading my résumé.<b>I like you.</b></div>
+            <div aria-hidden="true">Let’s build something together.</div>
+          </div>
+        </div>
+        <div class="pp-controls">
+          <button class="pill pp-flip">Skip intro</button>
+          <button class="pill pp-make">Make my card</button>
+        </div>
+      </div>
+      <div class="pp-contact" hidden></div>
+    </section>
+    <section class="pp-content pp-collect" hidden>
+      <canvas width="1440" height="1800" aria-label="Your Juan Oclock collectible with all five stamps" role="img"></canvas>
+      <div class="pp-custom">
+        <h2 tabindex="-1">One for <br>the fridge.</h2>
+        <p>Five stamps and a very patient Juan. Put your name on it.</p>
+        <label for="pp-name">Name on card <span>(optional)</span></label>
+        <input id="pp-name" autocomplete="off" maxlength="32" placeholder="Night Shift VIP" dir="auto">
+        <fieldset><legend>Edition</legend><div class="pp-editions"></div></fieldset>
+        <button class="pill pp-save" disabled>Save card <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V16M6 10L12 16L18 10M3 17V21H21V17"/></svg></button>
+        <small>Your name stays on this page.</small>
+        <p class="pp-status" role="status"></p>
+      </div>
+    </section>
+  </div>
+</dialog>

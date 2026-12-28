@@ -4,9 +4,9 @@ type Stage = ReturnType<typeof createStage>
 const clamp = (n:number, lo:number, hi:number) => Math.min(hi, Math.max(lo, n))
 const tau = 2 * Math.PI
 
-export function wireToys(host: HTMLElement) {
+export function wireToys(host: HTMLElement, openStrings: () => void) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const room = document.querySelector<HTMLDialogElement>('.bedtime')
+  const covered = () => !!document.querySelector('dialog[open]')
   const parts = [...host.querySelectorAll<HTMLButtonElement>('.toy')].map(button => ({
     button, model:button.dataset.model!, hover:false,
     x:0, y:0, dx:0, dy:0, vx:0, vy:0, size:0, turn:0, tilt:0,
@@ -34,7 +34,7 @@ export function wireToys(host: HTMLElement) {
   }
   function tick(now:number) {
     frame = 0
-    if (!visible || document.hidden || room?.open) return
+    if (!visible || document.hidden || covered()) return
     // Idle floating needs fewer frames than a drag or spin.
     if (!reduced.matches && now - lastInput > 1200 && now - previous < 32) {
       schedule()
@@ -80,6 +80,7 @@ export function wireToys(host: HTMLElement) {
   for (const part of parts) {
     const {button} = part
     const spin = () => {
+      if (part.model === 'key') return openStrings()
       lastInput = performance.now()
       if (reduced.matches) {
         button.classList.toggle('turned')
@@ -123,7 +124,7 @@ export function wireToys(host: HTMLElement) {
     button.addEventListener('click', e => { if (!e.detail) spin() })
   }
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !visible || reduced.matches || room?.open) return
+    if (event.pointerType !== 'mouse' || !visible || reduced.matches || covered()) return
     lastInput = performance.now()
     mouseX = event.clientX/innerWidth * 2 - 1
     mouseY = event.clientY/innerHeight * 2 - 1
@@ -135,10 +136,10 @@ export function wireToys(host: HTMLElement) {
     stage = null
   }
   async function enable3D() {
-    if (stage || reduced.matches || room?.open) return
+    if (stage || reduced.matches || covered()) return
     try {
       const {createStage} = await import('./models')
-      if (reduced.matches || stage || !visible || room?.open) return
+      if (reduced.matches || stage || !visible || covered()) return
       stage = createStage(host,parts.map(p => p.model))
       if (!stage) return
       stage.canvas.addEventListener('webglcontextlost',showStatic,{once:true})
@@ -147,13 +148,13 @@ export function wireToys(host: HTMLElement) {
     } catch { showStatic() }
   }
   function resume() {
-    if (visible && !room?.open) { void enable3D(); schedule() }
+    if (visible && !covered()) { void enable3D(); schedule() }
   }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     resume()
   }).observe(host)
-  document.addEventListener('bedtimechange',resume)
+  document.addEventListener('studiochange',resume)
   new ResizeObserver(resize).observe(host)
   document.addEventListener('visibilitychange',schedule)
   reduced.addEventListener('change',() => {

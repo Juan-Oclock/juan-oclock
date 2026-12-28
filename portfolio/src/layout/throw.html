@@ -1,0 +1,49 @@
+<dialog class="throw" aria-labelledby="throw-title">
+  <div class="throw-room">
+    <header class="throw-head">
+      <a class="brand" href="#top" aria-label="Juan Oclock, home">Juan Oclock</a>
+      <button class="throw-pair" type="button" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg>
+        <span>Connect phone</span>
+      </button>
+      <button type="button" class="throw-exit" aria-label="Close game">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </header>
+    <div class="throw-heading">
+      <h2 id="throw-title" tabindex="-1" autofocus>Juan more throw<span aria-hidden="true"></span></h2>
+      <p class="throw-line" role="status">Flick the dot from your phone. I’ll try to catch it.</p>
+    </div>
+    <div class="throw-field">
+      <canvas class="throw-scene" role="img" aria-label="Juan in orange headphones diving for the orange dot above his coffee."></canvas>
+      <div class="pitch-phone">
+        <div class="pitch-screen">
+          <button class="throw-scan" type="button" aria-label="Enlarge pairing code" aria-haspopup="dialog">
+            <canvas aria-hidden="true"></canvas>
+            <span class="handwriting">Scan to play</span>
+          </button>
+          <span class="flick handwriting" hidden>Flick!</span>
+        </div>
+      </div>
+      <button class="throw-ball" disabled aria-label="Throw the dot" aria-describedby="throw-tips" type="button"></button>
+      <span class="sr-only" id="throw-tips">Swipe up or right to aim and release to throw. Use the arrow keys to aim and Enter or Space to throw.</span>
+      <span class="throw-loading handwriting">Warming up…</span>
+    </div>
+    <div class="throw-bottom">
+      <button class="throw-solo" type="button">Play on one screen</button>
+      <div class="throw-score" hidden>
+        <span>Streak <strong>0</strong></span>
+        <span class="catch-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button type="button" class="throw-reset">Start over</button>
+      </div>
+    </div>
+  </div>
+  <dialog class="throw-code" aria-labelledby="pair-title">
+    <button type="button" class="throw-exit" aria-label="Close pairing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <h3 id="pair-title">Grab your phone.</h3>
+    <p>Scan with your phone’s camera to play.</p>
+    <canvas aria-label="QR code to pair a phone"></canvas>
+    <a target="_blank" rel="noopener noreferrer">Open controller</a>
+    <button type="button" class="pair-solo">Play on one screen</button>
+  </dialog>
+</dialog>

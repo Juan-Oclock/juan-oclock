@@ -197,7 +197,7 @@ export function animatePortrait(parent: HTMLElement) {
   }
 
   function sync() {
-    if (motion.matches || document.hidden || !visible || !picture.naturalWidth || document.querySelector('.bedtime[open]')) {
+    if (motion.matches || document.hidden || !visible || !picture.naturalWidth || document.querySelector('dialog[open]')) {
       cancelAnimationFrame(frame)
       frame = 0
       eyes?.remove()
@@ -234,6 +234,6 @@ export function animatePortrait(parent: HTMLElement) {
   window.addEventListener('blur',reset)
   picture.addEventListener('load',sync)
   document.addEventListener('visibilitychange',sync)
-  document.addEventListener('bedtimechange',sync)
+  document.addEventListener('studiochange',sync)
   motion.addEventListener('change',sync)
 }

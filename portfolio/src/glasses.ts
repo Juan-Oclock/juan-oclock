@@ -1,3 +1,4 @@
+import { discover } from './passport-progress'
 // The spare pair is a real button. Tapping it also solves the gag for people
 // using a keyboard or a device without hover.
 export function glasses(frame:HTMLElement, clip:HTMLElement, status:HTMLElement) {
@@ -44,6 +45,7 @@ export function glasses(frame:HTMLElement, clip:HTMLElement, status:HTMLElement)
     pair.removeAttribute('style')
     pair.setAttribute('aria-label','Take the sunglasses off Juan')
     message('Now we match.')
+    discover('cool')
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
       pair.animate([{scale:1.35},{scale:.94},{scale:1}],{duration:290})
   }

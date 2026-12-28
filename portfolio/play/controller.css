@@ -1,0 +1,22 @@
+@font-face{font-family:DM;src:url(../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2)}
+@font-face{font-family:Caveat;src:url(../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 45% 55%,#fff6e7,#ffdbba);color:#171513;font:600 17px DM,sans-serif;letter-spacing:-.035em;user-select:none;-webkit-user-select:none;overscroll-behavior:none;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) 6vw max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;font-weight:840;font-size:19px;letter-spacing:-.06em}
+img{width:46px;margin:-7px 0 -7px -9px}
+#status{margin-left:auto;font-size:14px;letter-spacing:-.03em;font-weight:650}
+#status:before{display:inline-block;content:'';height:9px;width:9px;background:#f85414;border-radius:50%;margin-right:6px}
+.live #status:before{background:#489f15}
+main{text-align:center;display:flex;flex-direction:column;flex:1}
+h1{font-size:min(17vw,10dvh);font-optical-sizing:none;letter-spacing:-.064em;line-height:.91;margin:7dvh auto 3dvh;font-weight:930}
+h1 span{color:#fe4a08}
+p{margin:0;min-height:2.6em;text-wrap:balance;font-size:clamp(17px,5vw,22px);font-weight:650}
+#pad{flex:1;min-height:190px;position:relative;display:grid;justify-items:center;align-items:end;touch-action:none;-webkit-touch-callout:none}
+#dot{display:block;position:relative;bottom:14%;padding:0;width:clamp(85px,28vw,148px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 21%,#ffb063,#ff6815 22%,#ed4403 58%,#b72b00 81%,#ff6909);box-shadow:inset 2px 4px 6px #fff7,0 18px 18px -8px #9b31056b;border:0;touch-action:none;transition:opacity .2s;cursor:grab}
+.guide{position:absolute;bottom:calc(19% + clamp(85px,28vw,148px));font:680 28px Caveat;transform:rotate(-6deg);color:#241d18}
+.guide i{display:block;width:0;height:min(8vh,60px);margin:auto auto 10px;border-left:3px dashed #fc5410;transform:rotate(6deg)}
+.guide i:before{content:'';display:block;width:14px;height:14px;transform:translate(-10px) rotate(45deg);border:solid #fc5410;border-width:3px 0 0 3px}
+#pad:has(:disabled) .guide,#pad.drag .guide{opacity:0}
+#dot:disabled{opacity:.18}
+small{font-size:15px;line-height:1.45;font-weight:550}
+@media (max-height:570px){h1{margin:3vh auto}h1 br{display:none}h1 br:before{content:' '}p{min-height:1.5em}.guide i{height:18px}.guide{font-size:20px}small br{display:none}#dot{bottom:9%}}
